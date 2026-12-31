@@ -55,6 +55,21 @@ Route::get('/app-android', function () {
     return view('appandroid.index');
 })->name('app.android');
 
+Route::get('/documentacao', function () {
+    $html = file_get_contents(base_path('documentacao/index.html'));
+    $html = str_replace('src="telas/', 'src="' . url('documentacao/telas') . '/', $html);
+
+    return response($html, 200, ['Content-Type' => 'text/html; charset=UTF-8']);
+})->name('documentacao');
+
+Route::get('/documentacao/telas/{arquivo}', function ($arquivo) {
+    abort_unless(preg_match('/^[A-Za-z0-9._-]+\.png$/', $arquivo), 404);
+    $path = base_path('documentacao/telas/' . $arquivo);
+    abort_unless(is_file($path), 404);
+
+    return response()->file($path, ['Content-Type' => 'image/png']);
+})->name('documentacao.telas');
+
 Route::group(['middleware' => ['auth']], function() {
 
     Route::resource('roles', RoleController::class);

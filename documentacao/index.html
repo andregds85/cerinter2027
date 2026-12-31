@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CERINTER-SC — Documentação visual do sistema (telas, rotas e comportamento)</title>
+<meta name="description" content="Artigo de documentação com capturas de tela de todas as rotas e views do sistema CERINTER-SC, descrições funcionais, catálogo de rotas e problemas conhecidos.">
+<style>
+  :root{
+    --green:#227a32;
+    --green-dark:#155a22;
+    --green-light:#3DB44A;
+    --lime:#A6CE39;
+    --red:#ED1C24;
+    --yellow:#FFF200;
+    --ink:#1f2421;
+    --muted:#5c6a61;
+    --bg:#f3f6f1;
+    --card:#ffffff;
+    --line:#dde6d8;
+    --code-bg:#eef4ea;
+    --amber-bg:#fff7e0;
+    --amber-line:#f0d98a;
+    --red-bg:#fdeeee;
+    --red-line:#f3b8b8;
+    --blue-bg:#eaf3fb;
+    --blue-line:#b9d6f0;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.62;
+    font-size:16px;
+  }
+  a{color:var(--green);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code,pre{font-family:Consolas,"Courier New",monospace}
+  code{background:var(--code-bg);padding:1px 5px;border-radius:4px;font-size:.9em;color:#1c4d26;word-break:break-word}
+  pre{background:#17231b;color:#e8f2e6;padding:14px 16px;border-radius:10px;overflow:auto;font-size:.86rem;line-height:1.5}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+
+  /* ===== Hero ===== */
+  header.hero{
+    background:linear-gradient(135deg,#0f4d1c 0%,#227a32 55%,#3DB44A 100%);
+    color:#fff;
+    padding:52px 0 42px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::after{
+    content:"";
+    position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;
+    background:rgba(255,255,255,.08);
+  }
+  header.hero::before{
+    content:"";
+    position:absolute;left:-80px;bottom:-140px;width:300px;height:300px;border-radius:50%;
+    background:rgba(255,242,0,.10);
+  }
+  .hero .kicker{
+    display:inline-block;text-transform:uppercase;letter-spacing:.14em;font-size:.76rem;font-weight:700;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);
+    padding:5px 12px;border-radius:999px;margin-bottom:16px;
+  }
+  .hero h1{margin:0 0 12px;font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.13;font-weight:800;position:relative}
+  .hero p.lead{max-width:860px;margin:0 0 22px;font-size:1.04rem;opacity:.95;position:relative}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:10px;position:relative}
+  .hero .meta span{
+    background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.25);
+    padding:5px 11px;border-radius:8px;font-size:.82rem;
+  }
+  .hero .meta strong{color:#fff}
+
+  /* ===== Layout ===== */
+  main{padding:34px 0 60px}
+  .toc{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px 22px;margin-bottom:34px;box-shadow:0 3px 12px rgba(20,50,25,.05);
+  }
+  .toc h2{margin:0 0 12px;font-size:1.1rem;color:var(--green-dark)}
+  .toc ol{margin:0;padding-left:20px;columns:2;column-gap:36px}
+  .toc li{margin:4px 0;break-inside:avoid}
+  @media(max-width:760px){.toc ol{columns:1}}
+  section.block{margin:44px 0 0}
+  section.block > h2{
+    font-size:1.55rem;margin:0 0 6px;color:var(--green-dark);
+    display:flex;align-items:center;gap:10px;line-height:1.25;
+  }
+  section.block > h2 .sec-no{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:38px;height:38px;border-radius:10px;background:var(--green);color:#fff;
+    font-size:1rem;font-weight:800;flex:0 0 auto;
+  }
+  section.block > p.intro{color:var(--muted);margin:4px 0 20px;max-width:960px}
+
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;
+    margin:16px 0;box-shadow:0 3px 12px rgba(20,50,25,.04);
+  }
+  .panel h3{margin:0 0 10px;font-size:1.12rem;color:var(--green-dark)}
+  .panel p:last-child,.panel ul:last-child{margin-bottom:0}
+  .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  @media(max-width:900px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  }
+  .stat .big{font-size:1.9rem;font-weight:800;color:var(--green);line-height:1.1}
+  .stat .lbl{font-size:.84rem;color:var(--muted);margin-top:4px}
+  .kpi{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 0}
+
+  ul.tight li, ol.tight li{margin:3px 0}
+  .muted{color:var(--muted)}
+  .small{font-size:.86rem}
+
+  .callout{border-radius:10px;padding:13px 15px;margin:12px 0;font-size:.92rem;border:1px solid}
+  .callout.warn{background:var(--amber-bg);border-color:var(--amber-line);color:#5d4708}
+  .callout.bug{background:var(--red-bg);border-color:var(--red-line);color:#6d1a1a}
+  .callout.info{background:var(--blue-bg);border-color:var(--blue-line);color:#1d4263}
+  .callout strong{font-weight:700}
+  .callout p{margin:0 0 6px}
+  .callout p:last-child,.callout ul:last-child{margin-bottom:0}
+
+  /* ===== Screen cards ===== */
+  article.screen{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    margin:22px 0;overflow:hidden;box-shadow:0 4px 16px rgba(20,50,25,.06);
+    scroll-margin-top:16px;
+  }
+  .screen-head{
+    display:flex;gap:14px;align-items:flex-start;padding:18px 22px 12px;
+    border-bottom:1px dashed var(--line);
+  }
+  .screen-head .num{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#227a32,#3DB44A);
+    color:#fff;font-weight:800;font-size:1.05rem;box-shadow:0 3px 8px rgba(34,122,50,.25);
+  }
+  .screen-head h3{margin:0 0 5px;font-size:1.22rem;line-height:1.25;color:#16301c}
+  .route-line{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:.84rem}
+  .route-line code{font-size:.86em}
+  .method{font-weight:800;font-size:.7rem;letter-spacing:.04em;padding:2px 7px;border-radius:5px;color:#fff}
+  .method.get{background:#227a32}
+  .method.post{background:#b26a00}
+  .method.res{background:#5b4a9a}
+  .pill{
+    display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;
+    border:1px solid var(--line);background:#f5f8f3;color:#3f5544;
+  }
+  .pill.pub{background:#e8f4ea;border-color:#bfe0c5;color:#1d602b}
+  .pill.auth{background:#eaf3fb;border-color:#b9d6f0;color:#1d4263}
+  .pill.admin{background:#f3ecfb;border-color:#d7c5ef;color:#4f2d7a}
+  .pill.sol{background:#fff4dc;border-color:#f0d99a;color:#6b4a06}
+  .pill.warn{background:var(--red-bg);border-color:var(--red-line);color:#6d1a1a}
+  .screen-body{padding:16px 22px 20px}
+  .screen-body p{margin:0 0 10px}
+  .screen-body ul{margin:6px 0 10px;padding-left:20px}
+  .screen-body li{margin:3px 0}
+  .screen-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}
+  @media(max-width:960px){.screen-grid{grid-template-columns:1fr}}
+  .screen-desc h4{margin:0 0 6px;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+  figure.shot-fig{margin:0}
+  .shot{
+    border:1px solid #cbd8c5;border-radius:10px;overflow:auto;max-height:640px;
+    background:#eef1ec;box-shadow:inset 0 0 0 1px rgba(0,0,0,.02);
+  }
+  .shot img{display:block;width:100%;height:auto;cursor:zoom-in}
+  .shot.tall{border-color:#e0c27a;background:#faf5e7}
+  figcaption{
+    font-size:.8rem;color:var(--muted);margin-top:7px;display:flex;flex-wrap:wrap;
+    gap:6px 12px;align-items:center;
+  }
+  figcaption .file{font-family:Consolas,monospace;background:var(--code-bg);padding:1px 5px;border-radius:4px;color:#2b4d33}
+  .scroll-hint{font-size:.76rem;color:#7a5a10;background:#fff3cf;border:1px solid #f0d98a;padding:2px 7px;border-radius:999px}
+
+  /* ===== Tables ===== */
+  .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+  table.data{width:100%;border-collapse:collapse;font-size:.87rem}
+  table.data th, table.data td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  table.data th{background:#eef5ec;color:#24452c;font-weight:700;position:sticky;top:0;z-index:1}
+  table.data tr:last-child td{border-bottom:0}
+  table.data tr:hover td{background:#f8fbf6}
+  table.data code{font-size:.82em}
+  .status{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .status.ok{background:#e4f5e7;color:#176126;border:1px solid #bfe0c5}
+  .status.no{background:#fdeaea;color:#8a1f1f;border:1px solid #f0bcbc}
+  .status.cl{background:#eaf3fb;color:#1d4263;border:1px solid #b9d6f0}
+  .route-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+  .route-tools input{
+    flex:1;min-width:240px;padding:9px 12px;border:1px solid #c4d3be;border-radius:9px;
+    font-size:.95rem;background:#fff;color:var(--ink);
+  }
+  .route-tools .count{font-size:.84rem;color:var(--muted)}
+  .badge-mw{font-size:.78rem;color:#45584b}
+
+  /* ===== TOC / chips ===== */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .chip{font-size:.8rem;background:#eef5ec;border:1px solid #d3e3cd;color:#2b4d33;padding:3px 9px;border-radius:999px}
+  .chip.red{background:var(--red-bg);border-color:var(--red-line);color:#6d1a1a}
+  .chip.amber{background:var(--amber-bg);border-color:var(--amber-line);color:#5d4708}
+
+  /* ===== Lightbox ===== */
+  #lightbox{
+    position:fixed;inset:0;background:rgba(10,18,12,.88);z-index:1000;
+    display:none;flex-direction:column;padding:18px;
+  }
+  #lightbox.open{display:flex}
+  #lightbox .lb-bar{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;
+    padding:0 4px 10px;font-size:.9rem;
+  }
+  #lightbox .lb-bar .lb-title{font-weight:700}
+  #lightbox button{
+    background:#227a32;color:#fff;border:0;border-radius:8px;padding:8px 14px;
+    cursor:pointer;font-weight:700;font-size:.9rem;
+  }
+  #lightbox .lb-stage{
+    flex:1;overflow:auto;background:#111;border-radius:10px;padding:0;
+    display:flex;align-items:flex-start;justify-content:center;
+  }
+  #lightbox .lb-stage img{display:block;max-width:none;height:auto;background:#fff}
+  footer.doc-footer{
+    margin-top:50px;padding:26px 0 34px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:.86rem;
+  }
+  @media print{
+    header.hero{background:#227a32 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .shot{max-height:none;overflow:visible}
+    .shot img{page-break-inside:avoid}
+    #lightbox{display:none !important}
+    .toc,.route-tools{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">Documentação técnica • SES/SC</span>
+    <h1>CERINTER-SC — Mapa visual de telas, rotas e comportamento</h1>
+    <p class="lead">
+      Artigo de documentação do sistema <strong>CERINTER-SC</strong> (Central de Transporte e Transferência de
+      Pacientes / Central Estadual de Serviços Especializados e Regulação — Secretaria de Estado da Saúde de
+      Santa Catarina). Cada tela abaixo foi capturada de uma instância real do sistema em execução local, com
+      descrição funcional, campos, ações, rota de acesso e observações técnicas.
+    </p>
+    <div class="meta">
+      <span><strong>38</strong> telas capturadas</span>
+      <span><strong>154</strong> rotas da aplicação</span>
+      <span><strong>Laravel 13</strong> • PHP 8.3 • MySQL</span>
+      <span>Capturas em <strong>31/12/2026</strong></span>
+      <span>Viewport <strong>1440 px</strong> (página inteira)</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <nav class="toc" aria-label="Sumário">
+    <h2>Sumário</h2>
+    <ol>
+      <li><a href="#visao-geral">Visão geral do sistema e arquitetura</a></li>
+      <li><a href="#acesso-publico">Acesso público, login e autenticação (telas 01–08)</a></li>
+      <li><a href="#solicitante">Painel e fluxo do solicitante (telas 09–15)</a></li>
+      <li><a href="#admin-solicitacoes">Área administrativa: transportes, checklist e pesquisa (telas 16–20)</a></li>
+      <li><a href="#usuarios-grupos">Usuários e grupos (telas 21–29)</a></li>
+      <li><a href="#relatorios-monitoramento">Relatórios, monitoramento, alerta e exportação (telas 30–35, 38)</a></li>
+      <li><a href="#cnes">Hospitais / Dados CNES (telas 36–37)</a></li>
+      <li><a href="#servicos">Rotas de serviço: PDF, Excel, APIs e sitemap</a></li>
+      <li><a href="#catalogo-rotas">Catálogo completo das 154 rotas</a></li>
+      <li><a href="#problemas">Incompletudes, bugs e riscos observados</a></li>
+      <li><a href="#views-orfas">Views sem rota / órfãs</a></li>
+      <li><a href="#metodologia">Como as capturas foram feitas e anonimização</a></li>
+    </ol>
+  </nav>
+
+  <!-- ============================================================ -->
+  <section class="block" id="visao-geral">
+    <h2><span class="sec-no">1</span> Visão geral do sistema e arquitetura</h2>
+    <p class="intro">
+      O CERINTER-SC é uma aplicação web institucional para registro, regulação e acompanhamento de
+      solicitações de transporte sanitário de pacientes em Santa Catarina. O sistema combina três fluxos
+      principais: <strong>Checklist Transporte Seguro</strong>, <strong>Transporte Terrestre</strong> e
+      <strong>Transporte Aéreo</strong>, além de gestão de usuários/grupos, relatórios, exportação para Excel,
+      consulta ao CNES/DATASUS e monitoramento em tempo real por página com atualização automática e alerta sonoro.
+    </p>
+
+    <div class="grid-4">
+      <div class="stat"><div class="big">38</div><div class="lbl">telas reais capturadas (PNG, largura 1440 px)</div></div>
+      <div class="stat"><div class="big">154</div><div class="lbl">rotas registradas (web + API, sem vendor)</div></div>
+      <div class="stat"><div class="big">4</div><div class="lbl">layouts: público, solicitante, administrador e “limpo”</div></div>
+      <div class="stat"><div class="big">2</div><div class="lbl">grupos: Admin (12 permissões) e Solicitante (4)</div></div>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px">
+      <div class="panel">
+        <h3>Stack e dependências</h3>
+        <ul class="tight">
+          <li><strong>Backend:</strong> Laravel 13, PHP 8.3, MySQL (base <code>cerinter</code>).</li>
+          <li><strong>Front-end:</strong> Blade + AdminLTE 3 / Bootstrap 4, jQuery, DataTables, Select2, iCheck, Datepicker, Font Awesome.</li>
+          <li><strong>PDF:</strong> <code>barryvdh/laravel-dompdf</code> (views <code>*.mypdf</code>).</li>
+          <li><strong>Excel:</strong> <code>maatwebsite/excel</code> (<code>App\Exports\ExportUsers</code>, <code>ExportPacie</code>, imports).</li>
+          <li><strong>Permissões:</strong> <code>spatie/laravel-permission</code> (<code>role-*</code>, <code>solicitante-*</code>, <code>administrador-*</code>).</li>
+          <li><strong>SEO:</strong> <code>artesaos/seotools</code> com partial <code>partials.seo</code> e rota <code>/sitemap.xml</code>.</li>
+          <li><strong>API CNES:</strong> proxy JSON próprio com cache de 24 h + 175 arquivos JSON locais em <code>public/dados/cnes/</code>.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Layouts e navegação</h3>
+        <ul class="tight">
+          <li><code>layouts.app</code> — menu público: Início, Administrador (<code>/users</code>), Solicitante (<code>/solicitante</code>), Registro de Usuário, Esqueci minha Senha, APP Android. Usado em home, login, registro, recuperação de senha, usuários/grupos (create/edit/show), Excel e erros.</li>
+          <li><code>layouts3.app</code> — menu do solicitante: Início, Solicitar CheckList Seguro, Minhas Solicitações, APP Android.</li>
+          <li><code>layouts4.app</code> — menu administrativo: Início, Usuários, Grupos, CheckList Seguro, Zerar monitoramento, Solicitações em Tempo Real, Relatório, Hospitais / Dados CNES, APP Android.</li>
+          <li><code>limpo.app</code> — menu reduzido (Início, Usuários, APP Android), usado em confirmação de senha e formulários de usuários.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Fluxo funcional resumido</h3>
+      <ol class="tight">
+        <li>O usuário se registra em <code>/register</code> ou é cadastrado pelo administrador em <code>/users/create</code>, recebendo um grupo (Admin ou Solicitante).</li>
+        <li>Autenticado, o solicitante acessa <code>/checklist</code>, <code>/terrestre</code> ou <code>/aerio</code> e envia um formulário longo com dados clínicos e logísticos do paciente.</li>
+        <li>O <code>store</code> grava o registro (<code>Checklist</code>, <code>Terrestre</code> ou <code>Aerio</code>) e retorna a view <code>monitoramento.index</code>, que exibe mensagem de sucesso e insere uma linha na tabela <code>monitoramento</code> (“Chegou Nova Solicitacao”).</li>
+        <li>O administrador acompanha a fila em <code>/temporeal</code> (atualização automática a cada 5 s) e é encaminhado ao alerta sonoro <code>/sound</code> (áudio + reload a cada 30 s). O botão “Zerar monitoramento” (<code>/apaga</code>) limpa a tabela.</li>
+        <li>O administrador consulta checklists, gera PDFs individuais, exporta Excel, vê o relatório consolidado e consulta hospitais no CNES.</li>
+      </ol>
+      <div class="callout warn">
+        <strong>Aviso de dados:</strong> as telas com dados pessoais reais (nomes, CPF, CNS, e-mails etc.) foram
+        anonimizadas com desfoque aplicado via CSS no momento da captura. Os relatórios imprimíveis receberam
+        ainda uma faixa amarela indicando pré-visualização protegida. Esses efeitos <em>não existem</em> na
+        aplicação original — são exclusivos desta documentação.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="block" id="acesso-publico">
+    <h2><span class="sec-no">2</span> Acesso público, login e autenticação (telas 01–08)</h2>
+    <p class="intro">
+      Rotas acessíveis sem autenticação (ou com autenticação simples): página inicial, login, cadastro,
+      recuperação/redefinição de senha, página de download do aplicativo Android, confirmação de senha e a
+      página de erro 404 personalizada.
+    </p>
+
+    <!-- 01 -->
+    <article class="screen" id="tela-01">
+      <div class="screen-head">
+        <span class="num">01</span>
+        <div>
+          <h3>Home pública</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/</code><span class="pill pub">Público</span><span class="pill">Closure → view home</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Página institucional de entrada do CERINTER-SC. Exibe o card “Cerinter @ Secretaria de Estado de Saúde”,
+            a chamada de <strong>Transporte Terrestre</strong> com imagem de ambulância e GIFs animados, além do
+            rodapé institucional. O título SEO é “Cerinter SC | Central de Transporte e Transferência de Pacientes - SES/SC”.</p>
+            <ul>
+              <li><strong>Menu lateral público:</strong> Início, Administrador (<code>/users</code>), Solicitante (<code>/solicitante</code>), Registro de Usuário (<code>/register</code>), Esqueci minha Senha (<code>/password/reset</code>) e APP Android (<code>/app-android</code>).</li>
+              <li><strong>Topo:</strong> botão “Login” para visitantes; após autenticação aparece “Sair”.</li>
+              <li>Não há formulário nem consulta a banco nesta rota: é apenas a view <code>resources/views/home.blade.php</code> estendendo <code>layouts.app</code>.</li>
+            </ul>
+            <div class="callout warn"><strong>Observação:</strong> os links “Administrador”, “Solicitante” e “Registro de Usuário” aparecem para visitantes, mas as rotas protegidas redirecionam para <code>/login</code>. O menu é o mesmo para usuários logados (a tela 09 mostra o mesmo conteúdo com “Sair”).</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/01-home-publica.png" alt="Home pública do CERINTER-SC com menu lateral e card Transporte Terrestre"></div>
+            <figcaption><span class="file">telas/01-home-publica.png</span><span>1440 × 900</span><span>http://127.0.0.1:8000/</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02 -->
+    <article class="screen" id="tela-02">
+      <div class="screen-head">
+        <span class="num">02</span>
+        <div>
+          <h3>Login</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/login</code><span class="pill pub">Público (guest)</span><span class="method post">POST</span><code>/login</code></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Formulário de autenticação padrão do Laravel (<code>LoginController@showLoginForm</code>). Solicita
+            <strong>E-Mail</strong> e <strong>Senha</strong> e envia por POST para <code>/login</code>. Em caso de
+            sucesso, redireciona para <code>/home</code>; em caso de falha, retorna com erro de credenciais.</p>
+            <ul>
+              <li>Rota protegida pelo middleware <code>guest</code>: usuário logado é redirecionado para <code>/home</code>.</li>
+              <li>O botão “Sair” no topo só aparece após autenticação; o formulário de logout usa <code>POST /logout</code>.</li>
+              <li>O acesso ao sistema é feito com e-mail e senha cadastrados na tabela <code>users</code> (hash bcrypt).</li>
+            </ul>
+            <div class="callout info"><strong>Dica de uso:</strong> a tela não exibe checkbox “lembrar-me” nem link “esqueci a senha”; esses caminhos ficam no menu lateral (“Esqueci minha Senha”).</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/02-login.png" alt="Tela de login com campos E-Mail e Senha"></div>
+            <figcaption><span class="file">telas/02-login.png</span><span>1440 × 900</span><span>http://127.0.0.1:8000/login</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03 -->
+    <article class="screen" id="tela-03">
+      <div class="screen-head">
+        <span class="num">03</span>
+        <div>
+          <h3>Registro de usuário</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/register</code><span class="pill pub">Público (guest)</span><span class="method post">POST</span><code>/register</code></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Cadastro de novo usuário da “Central de Transferência” (<code>RegisterController@showRegistrationForm</code>).
+            Campos: <strong>Nome</strong>, <strong>Endereço de E-mail</strong>, <strong>Senha</strong>, <strong>Confirmar Senha</strong>,
+            <strong>CPF</strong>, <strong>Telefone</strong> e <strong>WhatsApp</strong>, com botão “Registrar”.</p>
+            <ul>
+              <li>Validação: nome obrigatório (até 255), e-mail válido e único, senha obrigatória com mínimo de 8 caracteres e confirmação, CPF/telefone/WhatsApp obrigatórios (sem máscara ou validação de formato).</li>
+              <li>O registro cria o usuário com senha em hash, faz login automático e redireciona para <code>/home</code>.</li>
+            </ul>
+            <div class="callout bug"><strong>Lacuna importante:</strong> o cadastro público <em>não atribui nenhum grupo/permissão</em> ao usuário. Como as rotas de solicitante e administrador exigem permissões do Spatie, o novo usuário fica autenticado mas sem acesso às telas funcionais até um administrador editá-lo em <code>/users/{id}/edit</code> e definir o grupo.</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/03-registro.png" alt="Formulário de cadastro de usuário com nome, e-mail, senha, CPF, telefone e WhatsApp"></div>
+            <figcaption><span class="file">telas/03-registro.png</span><span>1440 × 900</span><span>http://127.0.0.1:8000/register</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 04 -->
+    <article class="screen" id="tela-04">
+      <div class="screen-head">
+        <span class="num">04</span>
+        <div>
+          <h3>Recuperar senha (solicitar link)</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/password/reset</code><span class="pill pub">Público</span><span class="method post">POST</span><code>/password/email</code></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Tela “Modificar Senha” do fluxo padrão de recuperação de senha do Laravel
+            (<code>ForgotPasswordController@showLinkRequestForm</code>). Contém o campo <strong>E-mail</strong> e o botão
+            “Enviar link para redefinir senha”, que dispara POST para <code>/password/email</code>.</p>
+            <ul>
+              <li>Usa o layout <code>limpo.app</code>, cujo menu exibe Início, Usuários e APP Android.</li>
+              <li>O envio efetivo do e-mail depende da configuração de SMTP no <code>.env</code> e da tabela <code>password_resets</code>/<code>password_reset_tokens</code>.</li>
+              <li>Se o e-mail existir, o Laravel envia o link com token para <code>/password/reset/{token}</code>.</li>
+            </ul>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/04-recuperar-senha.png" alt="Tela de recuperação de senha com campo E-mail"></div>
+            <figcaption><span class="file">telas/04-recuperar-senha.png</span><span>1440 × 900</span><span>http://127.0.0.1:8000/password/reset</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 05 -->
+    <article class="screen" id="tela-05">
+      <div class="screen-head">
+        <span class="num">05</span>
+        <div>
+          <h3>Redefinir senha (formulário com token)</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/password/reset/{token}</code><span class="pill pub">Público</span><span class="method post">POST</span><code>/password/reset</code></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Tela “Resetar Senha” (<code>ResetPasswordController@showResetForm</code>). Apresenta os campos
+            <strong>Endereço de E-mail</strong>, <strong>Senha</strong> e <strong>Confirmação de senha</strong>, além do
+            botão “Modificar Senha”. O token enviado por e-mail viaja na URL e é validado no POST.</p>
+            <ul>
+              <li>Para a captura foi usada uma URL de demonstração com token fictício e e-mail de exemplo, por isso a tela renderiza o formulário sem validar o token.</li>
+              <li>Em uso real, o token precisa existir e não estar expirado; caso contrário o Laravel devolve erro de validação.</li>
+            </ul>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/05-redefinir-senha.png" alt="Formulário de redefinição de senha com e-mail, senha e confirmação"></div>
+            <figcaption><span class="file">telas/05-redefinir-senha.png</span><span>1440 × 900</span><span>/password/reset/demo-token?email=usuario%40exemplo.com</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 06 -->
+    <article class="screen" id="tela-06">
+      <div class="screen-head">
+        <span class="num">06</span>
+        <div>
+          <h3>APP Android</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/app-android</code><span class="pill pub">Público</span><span class="pill">route name app.android</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Página “APP Android” que oferece download direto dos dois APKs do aplicativo CerinterSC, em cartões
+            grandes: <strong>DEBUG</strong> (laranja, “Versão de desenvolvimento / testes”, <code>CerinterSC-1.0.0-debug.apk</code>)
+            e <strong>RELEASE</strong> (verde, “Versão estável para uso”, <code>CerinterSC-1.0.0-release.apk</code>).</p>
+            <ul>
+              <li>Os links apontam para <code>public/android/</code> com atributo HTML <code>download</code>: os dois arquivos existem no projeto (debug ≈ 6,4 MB; release ≈ 2,4 MB).</li>
+              <li>A view <code>appandroid.index</code> estende <code>layouts3.app</code> (menu do solicitante: Solicitar CheckList Seguro, Minhas Solicitações, APP Android) mesmo sendo rota pública.</li>
+              <li>O cabeçalho e o rodapé institucionais permanecem visíveis; a tela é responsiva (grid com cartões lado a lado no desktop).</li>
+            </ul>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/06-app-android.png" alt="Página do APP Android com botões de download Debug e Release"></div>
+            <figcaption><span class="file">telas/06-app-android.png</span><span>1440 × 900</span><span>http://127.0.0.1:8000/app-android</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 07 -->
+    <article class="screen" id="tela-07">
+      <div class="screen-head">
+        <span class="num">07</span>
+        <div>
+          <h3>Erro 404 (página não encontrada)</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/pagina-inexistente-para-documentacao</code><span class="pill pub">Fallback de erro</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Quando nenhuma rota casa com a URL, o Laravel renderiza <code>resources/views/errors/404.blade.php</code>.
+            A view personalizada exibe um alerta com título <strong>“Erro 404!”</strong>, reaproveitando a classe
+            <code>alert-success</code> do Bootstrap (visual verde) e o layout público.</p>
+            <ul>
+              <li>Existem views de erro personalizadas também para <strong>401, 403, 419, 429, 500 e 503</strong>, todas no mesmo esquema “Erro NNN!”, além das views padrão do Laravel (<code>illustrated-layout</code>, <code>layout</code>, <code>minimal</code>).</li>
+              <li>Ao contrário do 404, o erro de permissão (403) do Spatie também pode aparecer como página de exceção dependendo do ambiente.</li>
+            </ul>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/07-erro-404.png" alt="Página de erro 404 personalizada com alerta Erro 404"></div>
+            <figcaption><span class="file">telas/07-erro-404.png</span><span>1440 × 900</span><span>URL inexistente de teste</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 08 -->
+    <article class="screen" id="tela-08">
+      <div class="screen-head">
+        <span class="num">08</span>
+        <div>
+          <h3>Confirmação de senha</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/password/confirm</code><span class="pill auth">Autenticado</span><span class="method post">POST</span><code>/password/confirm</code></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Tela “Confirmação de senha” do Laravel (<code>ConfirmPasswordController@showConfirmForm</code>), usada
+            antes de operações sensíveis protegidas pelo middleware <code>password.confirm</code>. Informa “Por favor,
+            confirme sua senha para continuar.” e oferece o campo <strong>Senha</strong> e o envio da confirmação.</p>
+            <ul>
+              <li>Usa o layout <code>limpo.app</code> (Início, Usuários, APP Android).</li>
+              <li>Há link “Esqueceu sua senha?” conduzindo à solicitação de redefinição.</li>
+              <li>A rota exige usuário autenticado (middleware <code>auth</code>). A captura foi feita já logado.</li>
+            </ul>
+            <div class="callout info"><strong>Nota:</strong> na tela há dois formulários (confirmação e logout no menu/topo), por isso a meta de captura registrou 2 forms e 3 inputs.</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/08-confirmar-senha.png" alt="Tela de confirmação de senha do Laravel dentro do layout limpo"></div>
+            <figcaption><span class="file">telas/08-confirmar-senha.png</span><span>1440 × 900</span><span>http://127.0.0.1:8000/password/confirm</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+  </section>
+  <!-- ============================================================ -->
+  <section class="block" id="solicitante">
+    <h2><span class="sec-no">3</span> Painel e fluxo do solicitante (telas 09–15)</h2>
+    <p class="intro">
+      Telas autenticadas usadas por quem registra as solicitações: painel inicial, área do solicitante,
+      formulários de Checklist Transporte Seguro, Transporte Terrestre e Transporte Aéreo, listagem “Minhas
+      Solicitações” e visualização imprimível do checklist.
+    </p>
+
+    <!-- 09 -->
+    <article class="screen" id="tela-09">
+      <div class="screen-head">
+        <span class="num">09</span>
+        <div>
+          <h3>Painel inicial autenticado (/home)</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/home</code><span class="pill auth">auth</span><span class="pill">route name home</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Após o login, o sistema redireciona para <code>/home</code> (<code>HomeController@index</code>), que
+            renderiza a <strong>mesma view <code>home.blade.php</code></strong> da página pública, porém com o topo
+            exibindo “Sair” (logout via POST). O conteúdo é o card institucional “Cerinter @ Secretaria de Estado da
+            Saúde” com a chamada de Transporte Terrestre.</p>
+            <ul>
+              <li>Não há dashboard com indicadores: a tela funciona como “portal” e reaproveita o menu público com links para Administrador, Solicitante, Registro de Usuário e Esqueci minha Senha.</li>
+              <li>O botão “Sair” submete um formulário oculto com CSRF para <code>POST /logout</code>.</li>
+              <li>Para chegar aos formulários, o usuário escolhe diretamente “Solicitante” no menu (que abre <code>/solicitante</code>) ou informa a URL do checklist.</li>
+            </ul>
+            <div class="callout warn"><strong>Observação de UX:</strong> como a home autenticada mantém o menu público (e não o menu administrativo ou do solicitante), ela não indica visualmente qual grupo o usuário possui. O contraste entre layouts fica evidente nas telas internas (10, 16, 18, 26 etc.).</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/09-painel-home.png" alt="Painel /home autenticado com botão Sair no topo e card institucional"></div>
+            <figcaption><span class="file">telas/09-painel-home.png</span><span>1440 × 900</span><span>http://127.0.0.1:8000/home</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 10 -->
+    <article class="screen" id="tela-10">
+      <div class="screen-head">
+        <span class="num">10</span>
+        <div>
+          <h3>Área do solicitante</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/solicitante</code><span class="pill sol">permission solicitante-*</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Landing page do solicitante (<code>SolicitanteController@index</code>, view <code>solicitante.index</code>
+            no layout <code>layouts3.app</code>). O card “Cerinter / Secretaria de Estado de Saúde” confirma “Você está
+            logado no Sistema!” e exibe os dados do usuário autenticado: <strong>Id</strong>, <strong>Nome</strong> e
+            <strong>Email</strong>.</p>
+            <ul>
+              <li><strong>Menu lateral:</strong> Início, Solicitar CheckList Seguro (<code>/checklist</code>), Minhas Solicitações (<code>/minhassolicitacoes</code>), APP Android.</li>
+              <li>A rota exige autenticação e permissão <code>solicitante-list|create|edit|delete</code>. Como o grupo Admin foi semeado com todas as 12 permissões (inclusive as de solicitante), um administrador também consegue abrir esta tela — foi o caso da captura.</li>
+              <li>Não há botão de edição de perfil nem troca de senha nesta página.</li>
+            </ul>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/10-area-solicitante.png" alt="Área do solicitante mostrando id, nome e email do usuário logado"></div>
+            <figcaption><span class="file">telas/10-area-solicitante.png</span><span>1440 × 900</span><span>http://127.0.0.1:8000/solicitante</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 11 -->
+    <article class="screen" id="tela-11">
+      <div class="screen-head">
+        <span class="num">11</span>
+        <div>
+          <h3>Solicitar Checklist Transporte Seguro</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/checklist</code><span class="pill sol">solicitante-*</span><span class="method post">POST</span><code>/checklist → checklist.store</code></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Formulário mais utilizado do sistema: registro do <strong>Checklist Transporte Seguro</strong>
+            (<code>ChecklistController@index</code> / <code>store</code>, view <code>checklistTransporte.index</code>).
+            Tem 72 campos/controles, 2 formulários (o de envio e o de logout) e mais de 5.400 px de altura no desktop.
+            As seções são:</p>
+            <ul>
+              <li><strong>Dados do Paciente:</strong> Nome, Data da Solicitação, CNS, DN, idade, Sexo (Masculino/Feminino), CPF, RG, Órgão Emissor, Vacina Covid 19, Número de Doses, Estado (UF), Diagnóstico, Gestante (Sim/Não), “Se o nascimento for no Destino? Quem Recebe”, Hospital/Leito/Setor de Origem, Médico Responsável, Hospital/Leito de Destino e Quem Recebe.</li>
+              <li><strong>Tipos de Precaução:</strong> Padrão, Contato, Respiratória, Motivo da Precaução; Covid (Suspeito, Confirmado, Não foi Testado, Testado/Negativo); Método (TR, Antígeno, PCR, Não foi Testado) e Data do Teste de Covid.</li>
+              <li><strong>Dispositivos Invasivos:</strong> SNG, SVD, Dreno, TOT/TQT, Acesso Venoso Central/Localização, Acesso Venoso Periférico e Outros.</li>
+              <li><strong>Medicações em bomba de infusão:</strong> especificar drogas e vazão; Sedação.</li>
+              <li><strong>Suporte Ventilatório:</strong> Suporte O2 (Cateter, Máscara com Reservatório, Outros, VM), especificação de outro suporte, FiO2, Modo Ventilatório, PEEP, SpO2, Prona, Volume e Pressão.</li>
+              <li><strong>Classificação de Risco do Transporte:</strong> Baixo, Médio ou Alto.</li>
+              <li><strong>Informações Complementares:</strong> PPS, Disfunção Renal Aguda, PA, FC, SpO2, Glasgow, Temp, Peso, Altura, Outros, FR, HGT, Comorbidades, Histórico Clínico Atual, Exames Físicos e Exames Complementares.</li>
+              <li><strong>Dados do Login:</strong> Login de preenchimento (e-mail do usuário, somente leitura), Data e Hora de preenchimento (somente leitura), botão <strong>Registrar</strong>.</li>
+            </ul>
+            <p>Há validação JavaScript (<code>valida()</code>) com alertas: nome com no mínimo 5 caracteres, CNS entre 12 e 16 dígitos, CPF com 11–12, RG 8–16, diagnóstico ≥ 10 caracteres, motivo da precaução etc.</p>
+            <div class="callout bug"><strong>Comportamento do envio:</strong> no servidor não há regras de validação (<code>request()->validate([])</code>); o controller faz <code>Checklist::create($request->all())</code> (mass assignment do <code>$fillable</code>), exibe um alerta JS “Sucesso, Cadastro efetuado com Sucesso !” e retorna a view <code>monitoramento.index</code>, que grava uma linha em <code>monitoramento</code> e mostra “CheckList de Transporte cadastrado com Sucesso” (tela 38). A validação é, portanto, apenas client-side.</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot tall"><img loading="lazy" src="telas/11-solicitar-checklist.png" alt="Formulário extenso de Solicitação de Checklist Transporte Seguro"></div>
+            <figcaption><span class="file">telas/11-solicitar-checklist.png</span><span>1440 × 5424</span><span>role para ver a página inteira</span><span class="scroll-hint">página longa</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 12 -->
+    <article class="screen" id="tela-12">
+      <div class="screen-head">
+        <span class="num">12</span>
+        <div>
+          <h3>Solicitar Transporte Terrestre</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/terrestre</code><span class="pill sol">solicitante-*</span><span class="method post">POST</span><code>/terrestre → terrestre.store</code></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Formulário de solicitação de <strong>Transporte Terrestre</strong> (<code>TerrestreController@index</code>
+            e <code>store</code>, view <code>terrestre.index</code>). São 97 campos/controles e cerca de 7.500 px de
+            altura, organizados em blocos:</p>
+            <ul>
+              <li><strong>Dados do Paciente:</strong> Sisreg, CNSUS, Usuário, Nome, Sexo, Data de Nascimento, Nome da Mãe, CEP, Município de Origem, Estado, Rua, Número, Bairro, Complemento, Naturalidade, RG, Órgão Expeditor, Estado do RG (UF), Nome do Responsável e Telefone do Contato Familiar.</li>
+              <li><strong>Origem:</strong> Unidade/Hospital de Origem, Município, Estado, Setor/Leito, Fone do Setor/Leito, Médico Assistente, Data da Internação, Diagnóstico e Quadro Clínico.</li>
+              <li><strong>Procedimento cirúrgico:</strong> necessita de procedimento? (Sim/Não), PO?, Data PO e descrição do procedimento.</li>
+              <li><strong>Transferências Interestaduais (TFD):</strong> condições de transferência para fora da região, autorização familiar e nome do responsável.</li>
+              <li><strong>Dados Clínicos:</strong> PA, FC, FR, Temp, SAT %, HGT, Glasgow, Peso, Altura; Alergia (Sim/Não + quais), Comorbidades (Sim/Não + quais), Medicamentos de uso domiciliar (Sim/Não + quais), IOT-VM (Sim/Não + O2 ml/h), A.CENTRAL (Sim/Não), PAM (Sim/Não), Tabagismo (Sim/Não).</li>
+              <li><strong>Se gestante:</strong> é gestante?, idade gestacional (IG), Gesta/Para/Aborto, dilatação uterina (cm), dinâmica, bolsa rota, plano de interrupção nas 24 h, BCF, FR, T, peso do RN, Cipe e outros.</li>
+              <li><strong>Responsável pelo preenchimento</strong> e <strong>Destino:</strong> Hospital/Unidade de Destino, Município, Estado, Setor/Leito, Fone, Médico que receberá o paciente e campo <strong>Evolução</strong>.</li>
+            </ul>
+            <div class="callout info"><strong>Envio:</strong> o botão “Registrar” faz POST para <code>/terrestre</code>; o controller grava com <code>Terrestre::create($request->all())</code> (sem validação de servidor) e retorna a view de sucesso/monitoramento (tela 38). Não há alerta JS nem tela de detalhe do registro; o administrador vê a lista simples em <code>/terrestreadm</code> (tela 16).</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot tall"><img loading="lazy" src="telas/12-solicitar-transporte-terrestre.png" alt="Formulário de solicitação de transporte terrestre com dados do paciente, origem, clínica, gestante e destino"></div>
+            <figcaption><span class="file">telas/12-solicitar-transporte-terrestre.png</span><span>1440 × 7532</span><span>role para ver a página inteira</span><span class="scroll-hint">página longa</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 13 -->
+    <article class="screen" id="tela-13">
+      <div class="screen-head">
+        <span class="num">13</span>
+        <div>
+          <h3>Solicitar Transporte Aéreo</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/aerio</code><span class="pill sol">solicitante-*</span><span class="method post">POST</span><code>/aerio → aerio.store</code></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Formulário de <strong>Transporte Aéreo</strong> (<code>aerioController@index</code> e <code>store</code>,
+            view <code>aerio.index</code>). É a página mais extensa do sistema: 124 campos/controles e 11.384 px de
+            altura, cobrindo o checklist de acionamento de asa fixa. Blocos principais:</p>
+            <ul>
+              <li><strong>Paciente:</strong> nome completo, data de nascimento, endereço, telefone, altura, peso, autorização para T.A.M. desacompanhado (Sim/Não) e responsável, autorização de uso de imagem (Sim/Não) e responsável.</li>
+              <li><strong>Origem / Unidade de Saúde:</strong> hospital, setor e leito, médico e CRM, telefone, endereço; apoio solo tipo A/B/C/D com acionamentos 192 (B/D), 193 (C) e responsável pela frota do hospital (A), QNI da ocorrência, MR e despachante.</li>
+              <li><strong>Regulação:</strong> médico regulador estadual, SISREG, data/hora, bagagem do paciente (máx. 5 kg).</li>
+              <li><strong>Clínica:</strong> história da doença atual e tempo, exame físico, antecedentes pessoais/familiares, exames laboratoriais e de imagem, prescrição médica, evolução clínica atualizada, sinais vitais (FR, FC, PA, G, Temp, HGT, SpO2).</li>
+              <li><strong>Suporte ventilatório:</strong> ar ambiente, cateter tipo óculos, máscara com reservatório, VNI, IOT/traqueo, PEEP, VC, Pinsp, I:E e observações.</li>
+              <li><strong>Circulatório e neurológico:</strong> ECG, MPC, crise convulsiva, HIC e observações; isolamento de contato/respiratório, agente etiológico, antibiograma, dieta, acesso EV/IO, sondas e drenos, drogas em BIC, profilaxia de aerocinetose, alergias, fobias e doenças psiquiátricas.</li>
+              <li><strong>Destino:</strong> hospital, setor/leito, médico responsável/CRM, telefone, endereço, apoio tipo A/B/C/D, QNI, MR e despachante.</li>
+              <li><strong>Equipe aeromédica:</strong> cálculo de correção de FiO2, consumo de O2 e FiO2 em maior altitude.</li>
+              <li><strong>Comandantes / aeródromos:</strong> origem e destino (nome/prefixo, tipo de pista, homologação noturna, horário limite de decolagem, endereço, telefone, distância e tempo até o destino) e meteorologia/altitudes/duração da missão, observações (obs1–obs4).</li>
+            </ul>
+            <div class="callout info"><strong>Envio:</strong> “Registrar” envia POST para <code>/aerio</code>; o controller grava com <code>Aerio::create($request->all())</code> sem validação de servidor e retorna a view de sucesso/monitoramento (tela 38). O administrador lista os registros em <code>/aeroadm</code> (tela 17).</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot tall"><img loading="lazy" src="telas/13-solicitar-transporte-aereo.png" alt="Formulário extenso de solicitação de transporte aéreo com dados do paciente, origem, clínica, suporte, destino e comandantes"></div>
+            <figcaption><span class="file">telas/13-solicitar-transporte-aereo.png</span><span>1440 × 11384</span><span>role para ver a página inteira</span><span class="scroll-hint">página longa</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 14 -->
+    <article class="screen" id="tela-14">
+      <div class="screen-head">
+        <span class="num">14</span>
+        <div>
+          <h3>Minhas Solicitações</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/minhassolicitacoes</code><span class="pill sol">solicitante-*</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Lista os checklists enviados pelo usuário logado (<code>MinhasSolicitacoesController@index</code>, view
+            <code>MinhasSolicitacoes.index</code> no layout do solicitante). Mostra “Usuário: <em>e-mail logado</em>” e
+            uma tabela DataTables com as colunas <strong>PDF</strong>, <strong>Nome</strong> e <strong>CPF</strong>.</p>
+            <ul>
+              <li>O filtro é <code>Checklist::where('usuario', Auth::user()->email)</code>: o vínculo é feito pelo e-mail gravado no campo <code>usuario</code> do checklist (preenchido automaticamente no formulário).</li>
+              <li>Cada linha tem o botão “Imprimir PDF” apontando para <code>/checklistpdfs/{Crypt::encrypt(id)}</code>, que baixa o PDF <code>ChecklistTransporteSeguro.pdf</code> via dompdf.</li>
+              <li>A captura mostra um registro de teste; nome e CPF foram desfocados por CSS para proteção de dados.</li>
+            </ul>
+            <div class="callout warn"><strong>Observação:</strong> a tela lista apenas checklists — solicitações de transporte terrestre e aéreo não aparecem em “Minhas Solicitações”. Também não há paginação explícita na view (DataTables aplica paginação/ordenação no cliente).</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/14-minhas-solicitacoes.png" alt="Tela Minhas Solicitações com tabela de PDF, nome e CPF desfocados"></div>
+            <figcaption><span class="file">telas/14-minhas-solicitacoes.png</span><span>1440 × 900</span><span>http://127.0.0.1:8000/minhassolicitacoes</span><span class="scroll-hint">dados desfocados</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 15 -->
+    <article class="screen" id="tela-15">
+      <div class="screen-head">
+        <span class="num">15</span>
+        <div>
+          <h3>Visualizar checklist (solicitante, versão HTML imprimível)</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/minhassolicitacoes/{id}</code><span class="pill sol">solicitante-*</span><span class="pill">show</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p><code>MinhasSolicitacoesController@show($id)</code> renderiza a view <code>MinhasSolicitacoes.mypdf</code>
+            diretamente no navegador (não é PDF): um documento branco com cabeçalho institucional (Estado de Santa
+            Catarina, Secretaria de Estado da Saúde, Central Estadual de Serviços Especializados e Regulação, Central
+            Estadual de Transferência Inter-Hospitalares, “Checklist Transporte Seguro — Dados do Paciente”), botão
+            “Imprimir” (<code>window.print()</code>) e todos os campos do checklist.</p>
+            <ul>
+              <li>Mostra ID, data/hora de cadastro, data da solicitação, dados do paciente (CNS, DN, sexo, CPF, RG, órgão emissor, estado, diagnóstico), origem/destino, tipo de precaução, Covid, dispositivos invasivos, suporte hemodinâmico, suporte ventilatório e classificação de risco.</li>
+              <li>O template é próprio (não usa AdminLTE) e faz um loop <code>@foreach</code> em <code>Checklist::where('id',$id)</code>; se o ID não existir, a página fica praticamente em branco.</li>
+              <li>A captura usou o registro de teste 2908. A faixa amarela e o desfoque das tabelas são artefatos da documentação, aplicados após o carregamento.</li>
+            </ul>
+            <div class="callout bug"><strong>IDOR / ausência de autorização por registro:</strong> o <code>show</code> recebe o ID numérico cru e não verifica se o checklist pertence ao usuário autenticado (nem se é do grupo solicitante). Qualquer usuário autenticado com permissão de solicitante pode trocar o número na URL e visualizar o checklist de outro usuário.</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot tall"><img loading="lazy" src="telas/15-visualizar-checklist.png" alt="Versão HTML imprimível do Checklist Transporte Seguro com dados do paciente desfocados"></div>
+            <figcaption><span class="file">telas/15-visualizar-checklist.png</span><span>1440 × 1889</span><span>http://127.0.0.1:8000/minhassolicitacoes/2908</span><span class="scroll-hint">dados desfocados</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+  </section>
+  <!-- ============================================================ -->
+  <section class="block" id="admin-solicitacoes">
+    <h2><span class="sec-no">4</span> Área administrativa: transportes, checklist e pesquisa (telas 16–20)</h2>
+    <p class="intro">
+      Telas do grupo <strong>Admin</strong> (permissões <code>administrador-*</code> e <code>role-*</code>) usando o
+      layout administrativo <code>layouts4.app</code>. Reúnem as listagens de solicitações, a listagem paginada de
+      checklists, a versão administrativa imprimível e a pesquisa de checklists por nome.
+    </p>
+
+    <div class="panel">
+      <h3>Menu administrativo (layouts4)</h3>
+      <p class="small muted">Presente nas telas 16, 17, 18, 20, 26, 30–33, 36 e 37:</p>
+      <div class="chips">
+        <span class="chip">Início</span><span class="chip">Usuários</span><span class="chip">Grupos</span>
+        <span class="chip">CheckList Seguro</span><span class="chip">Zerar monitoramento</span>
+        <span class="chip">Solicitações em Tempo Real</span><span class="chip">Relatório</span>
+        <span class="chip">Hospitais / Dados CNES</span><span class="chip">APP Android</span>
+      </div>
+    </div>
+
+    <!-- 16 -->
+    <article class="screen" id="tela-16">
+      <div class="screen-head">
+        <span class="num">16</span>
+        <div>
+          <h3>Admin — Transporte Terrestre (listagem)</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/terrestreadm</code><span class="pill admin">administrador-*</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Listagem administrativa das solicitações de transporte terrestre
+            (<code>TerrestreControlleradm@index</code>, view <code>terrestreadm.index</code>). Exibe o título
+            “Solicitação de Transporte Terrestre” e uma tabela com as colunas <strong>id</strong>,
+            <strong>Nome</strong> (cabeçalho “Solicitação”) e <strong>idade</strong>, percorrendo todos os registros
+            de <code>Terrestre::all()</code>.</p>
+            <ul>
+              <li>Sem paginação, busca, filtros ou botões de ação (não há visualizar, editar, excluir nem PDF nesta tela).</li>
+              <li>No momento da captura existia 1 registro (id 23). Nome e idade foram desfocados via CSS.</li>
+              <li>A rota é o <code>index</code> do resource <code>terrestreadm</code>; os métodos <code>store/create/show/edit/update/destroy</code> não existem no controller.</li>
+            </ul>
+            <div class="callout warn"><strong>Limitação:</strong> a listagem mostra apenas id, nome e idade — os demais ~90 campos clínicos enviados no formulário terrestre não são exibidos em nenhuma tela administrativa; o PDF geral (<code>/pdf</code>) é a única forma de vê-los.</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/16-admin-transporte-terrestre.png" alt="Listagem administrativa de transporte terrestre com uma linha e dados desfocados"></div>
+            <figcaption><span class="file">telas/16-admin-transporte-terrestre.png</span><span>1440 × 900</span><span>http://127.0.0.1:8000/terrestreadm</span><span class="scroll-hint">dados desfocados</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 17 -->
+    <article class="screen" id="tela-17">
+      <div class="screen-head">
+        <span class="num">17</span>
+        <div>
+          <h3>Admin — Transporte Aéreo (listagem)</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/aeroadm</code><span class="pill admin">administrador-*</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Listagem administrativa das solicitações de transporte aéreo (<code>AeroControlleradm@index</code>, view
+            <code>aeroadm.index</code>). Título “Solicitação de Transporte Aerio” e tabela com <strong>id</strong>,
+            <strong>Nome</strong> (<code>nomeCompleto</code>) e <strong>Data de Nascimento</strong>
+            (<code>dataNascimento</code>), a partir de <code>aerio::all()</code>.</p>
+            <ul>
+              <li>Também sem paginação, busca, ações ou detalhamento; só lista todos os registros.</li>
+              <li>Na captura havia 1 registro (id 10; nome e data desfocados).</li>
+              <li>O rodapé do card repete “Transporte Terrestre” (texto copiado da tela anterior).</li>
+            </ul>
+            <div class="callout warn"><strong>Limitação:</strong> assim como no terrestre, os mais de 120 campos do checklist aéreo não são apresentados no admin; ficam acessíveis apenas pelo PDF geral em <code>/aereoPdf</code>.</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/17-admin-transporte-aereo.png" alt="Listagem administrativa de transporte aéreo com id, nome e data de nascimento desfocados"></div>
+            <figcaption><span class="file">telas/17-admin-transporte-aereo.png</span><span>1440 × 900</span><span>http://127.0.0.1:8000/aeroadm</span><span class="scroll-hint">dados desfocados</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 18 -->
+    <article class="screen" id="tela-18">
+      <div class="screen-head">
+        <span class="num">18</span>
+        <div>
+          <h3>Admin — CheckList Seguro (listagem paginada)</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/checklistadm</code><span class="pill admin">administrador-*</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Tela central do administrador para checklists (<code>ChecklistControlleradm@index</code>, view
+            <code>checklistadm.index</code>). No topo há o botão <strong>“Exportar CheckList”</strong> (link para
+            <code>/import_export</code>), o título “Solicitação CheckList Seguro” e o formulário de pesquisa por
+            <strong>Nome</strong> (GET <code>/pesquisar</code>, com validação JS de mínimo 4 caracteres).</p>
+            <ul>
+              <li>Tabela DataTables paginada em 50 registros por página, ordenada por <code>id</code> decrescente, com colunas <strong>ID</strong>, <strong>Nome / Data</strong> e <strong>Ação</strong>.</li>
+              <li>A única ação disponível é <strong>Imprimir PDF</strong>, que aponta para <code>/checklistpdf/{Crypt::encrypt(id)}</code> (dompdf → <code>ChecklistTransporteSeguro.pdf</code>).</li>
+              <li>O botão “Vizualizar” está comentado no template principal; por isso a coluna Ação mostra somente o PDF.</li>
+              <li>A captura tem 6.016 px de altura (50 linhas). Os nomes na segunda coluna foram desfocados por CSS.</li>
+            </ul>
+            <div class="callout info"><strong>Volume:</strong> a base de exemplo tinha 2.874 checklists, com registros desde 2021; a página mostra os 50 mais recentes e o restante via paginação do Laravel.</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot tall"><img loading="lazy" src="telas/18-admin-checklist-seguro.png" alt="Listagem administrativa de checklists com busca por nome, botão exportar e tabela paginada"></div>
+            <figcaption><span class="file">telas/18-admin-checklist-seguro.png</span><span>1440 × 6016</span><span>http://127.0.0.1:8000/checklistadm</span><span class="scroll-hint">página longa • dados desfocados</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 19 -->
+    <article class="screen" id="tela-19">
+      <div class="screen-head">
+        <span class="num">19</span>
+        <div>
+          <h3>Admin — Checklist Transporte Seguro (versão imprimível detalhada)</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/checklistadm/{id criptografado}</code><span class="pill admin">administrador-*</span><span class="pill">show → checklistTransporte.mypdf</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p><code>ChecklistControlleradm@show($id)</code> retorna a view <code>checklistTransporte.mypdf</code>, um
+            relatório HTML completo (não é o PDF baixado, e sim a pré-visualização para impressão do navegador). O
+            documento traz o cabeçalho institucional e os blocos:</p>
+            <ul>
+              <li>Identificação: ID, Data e Hora da Solicitação, Nome, CNS, DN, Sexo, CPF, RG, Órgão Emissor, Vacina Covid 19 e número de doses, Estado, Gestante e responsável no destino, Diagnóstico.</li>
+              <li>Origem e destino: Hospital, Leito, Setor e Médico Responsável na origem; Hospital, Leito e Quem Recebe no destino.</li>
+              <li>Tipo de Precaução (Padrão, Contato, Respiratória com “Sim/Não”), Motivo, Suspeita de Covid, Método (TR/Antígeno/PCR) e Data do Teste.</li>
+              <li>Dispositivos Invasivos (SNG, SVD, Dreno, TOT/TQT, Acesso Venoso Central/Localização, Acesso Venoso Periférico, Outros).</li>
+              <li>Medicações em bomba de infusão (drogas/vazão, sedação), Suporte Ventilatório (Cateter, Máscara com Reservatório, Outros, VM, FiO2, modo, PEEP, SpO2, prona, volume, pressão) e Classificação de Risco do Transporte.</li>
+              <li>Demais informações complementares e dados de login/preenchimento, com botão “Imprimir” (<code>window.print()</code>) no topo.</li>
+            </ul>
+            <div class="callout bug"><strong>Bug de criptografia:</strong> a view começa com <code>$id1 = Crypt::decrypt($id)</code>. O controller repassa o parâmetro <em>sem</em> criptografar. Por isso:
+            <ul>
+              <li>A rota só funciona se receber um ID já criptografado (foi o que fizemos na captura: <code>/checklistadm/{Crypt::encrypt(2908)}</code>), e é assim que o link “Imprimir PDF” da tela 18 monta a URL (a rota <code>/checklistpdf/{id}</code> também usa <code>Crypt::encrypt</code>).</li>
+              <li>O link “Vizualizar” da tela 20 (pesquisa) e o link “Imprimir PDF” da mesma pesquisa usam o ID cru e resultam em erro de decriptação.</li>
+            </ul></div>
+            <div class="callout warn"><strong>Nota sobre a captura:</strong> faixa de aviso e desfoque aplicados somente para a documentação; o documento original exibe os dados completos.</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot tall"><img loading="lazy" src="telas/19-admin-checklist-impressao.png" alt="Versão administrativa imprimível do checklist com dados do paciente desfocados"></div>
+            <figcaption><span class="file">telas/19-admin-checklist-impressao.png</span><span>1440 × 2271</span><span>/checklistadm/{id criptografado}</span><span class="scroll-hint">dados desfocados</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 20 -->
+    <article class="screen" id="tela-20">
+      <div class="screen-head">
+        <span class="num">20</span>
+        <div>
+          <h3>Admin — Pesquisar checklist por nome</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/pesquisar?p_nome=sada2027</code><span class="pill admin">administrador-*</span><span class="pill">resource “pesquisar”</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Destino do formulário de busca da tela 18 (<code>ProdutoController@index</code>, view
+            <code>checklistadm.pesquisa</code>). Lê <code>$_GET['p_nome']</code> diretamente na view e filtra
+            <code>Checklist::where('nome','LIKE','%'.$nome.'%')</code>, exibindo a tabela com <strong>ID</strong>,
+            <strong>Nome / Data</strong> e <strong>Ação</strong>.</p>
+            <ul>
+              <li>Na captura, a busca por “sada2027” retornou o registro 2908; o nome foi desfocado.</li>
+              <li>A view de resultados <em>não</em> contém o formulário de busca nem título — é apenas a tabela.</li>
+              <li>Ações: “Vizualizar” (<code>checklistadm.show</code> com ID cru) e “Imprimir PDF” (<code>/checklistpdf/{id cru}</code>).</li>
+            </ul>
+            <div class="callout bug"><strong>Links quebrados:</strong> diferente da listagem principal (que usa <code>Crypt::encrypt</code>), a view de pesquisa passa o ID numérico sem criptografar para as duas ações. Ao clicar, a view <code>mypdf</code> tenta <code>Crypt::decrypt()</code> e lança exceção. Além disso, acessar <code>/pesquisar</code> sem <code>p_nome</code> cai em <code>LIKE '%%'</code> e lista todos os checklists. O controller <code>ProdutoController</code> só implementa <code>index</code> e <code>pesquisa</code> (método não roteado); as demais rotas do resource não funcionam.</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/20-pesquisar-checklist.png" alt="Resultado da pesquisa de checklist por nome com botões Vizualizar e Imprimir PDF"></div>
+            <figcaption><span class="file">telas/20-pesquisar-checklist.png</span><span>1440 × 940</span><span>http://127.0.0.1:8000/pesquisar?p_nome=sada2027</span><span class="scroll-hint">dados desfocados</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+  </section>
+  <!-- ============================================================ -->
+  <section class="block" id="usuarios-grupos">
+    <h2><span class="sec-no">5</span> Usuários e grupos (telas 21–29)</h2>
+    <p class="intro">
+      Gestão de contas (<code>/users</code>) e de perfis de permissão (<code>/roles</code>) com Spatie Laravel
+      Permission. As listagens de usuários usam o layout administrativo; criação/edição/detalhe de usuário usam o
+      layout “limpo”; criação/edição/detalhe de grupo usam o layout público.
+    </p>
+
+    <!-- 21 -->
+    <article class="screen" id="tela-21">
+      <div class="screen-head">
+        <span class="num">21</span>
+        <div>
+          <h3>Pesquisar usuários</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/buscaUsuario?p_nome=Auditoria</code><span class="pill admin">administrador-*</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Resultado da busca de usuários por nome (<code>BuscaUsuarioController@index</code>, view
+            <code>users.pesquisa</code>, layout administrativo). Filtra <code>users.name LIKE '%p_nome%'</code> e mostra
+            tabela com <strong>ID</strong>, <strong>Name / Data</strong> e <strong>Ação</strong>.</p>
+            <ul>
+              <li>Ações por linha: <strong>Vizualizar</strong> (<code>/users/{id}</code>), <strong>Editar</strong> (<code>/users/{id}/edit</code>) e <strong>Excluir</strong> (formulário POST com <code>@method('DELETE')</code> para <code>/users/{id}</code>).</li>
+              <li>A busca por “Auditoria” retornou o usuário temporário de documentação (id 252), criado exclusivamente para as capturas e removido ao final.</li>
+              <li>O formulário de pesquisa (campo Nome + botão Pesquisar) fica na tela <code>/users</code> (tela 22).</li>
+            </ul>
+            <div class="callout info"><strong>Nota:</strong> a view não tem título nem formulário próprio, e o controller <code>BuscaUsuarioController</code> só implementa <code>index</code> e <code>pesquisa</code>; as rotas <code>store/create/show/edit/update/destroy</code> do resource <code>buscaUsuario</code> estão sem método correspondente.</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/21-pesquisar-usuarios.png" alt="Resultado da pesquisa de usuários com botões Vizualizar, Editar e Excluir"></div>
+            <figcaption><span class="file">telas/21-pesquisar-usuarios.png</span><span>1440 × 940</span><span>http://127.0.0.1:8000/buscaUsuario?p_nome=Auditoria</span><span class="scroll-hint">dados desfocados</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 22 -->
+    <article class="screen" id="tela-22">
+      <div class="screen-head">
+        <span class="num">22</span>
+        <div>
+          <h3>Gerenciamento de Usuários (listagem)</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/users</code><span class="pill admin">permission role-*</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Lista paginada de usuários (<code>UserController@index</code>, view <code>users.index</code>).
+            Apresenta o título “Gerenciamento de Usuários”, formulário de pesquisa por Nome (GET
+            <code>/buscaUsuario</code>) e uma tabela com todos os usuários ordenados por <code>id</code> decrescente em
+            páginas de 50 registros.</p>
+            <ul>
+              <li>Cada linha mostra numeração sequencial, <strong>nome</strong>, <strong>e-mail</strong>, <em>badges</em> dos grupos (<code>getRoleNames()</code>) e as ações <strong>Mostrar</strong>, <strong>Editar</strong> e <strong>Excluir</strong>.</li>
+              <li>A exclusão é feita por formulário inline com CSRF e <code>@method('DELETE')</code> — por isso a página tem dezenas de formulários (52 forms / 102 inputs no total).</li>
+              <li>A tabela usa o layout administrativo; a paginação é renderizada por <code>$data->render()</code>.</li>
+              <li>A captura tem 4.287 px de altura (50 linhas) e todos os dados da tabela foram desfocados por conterem dados reais de usuários da base.</li>
+            </ul>
+            <div class="callout warn"><strong>Privacidade:</strong> a listagem expõe nome e e-mail de todos os usuários em texto puro para qualquer usuário com permissão de grupos (<code>role-list</code> etc.). A captura foi anonimizada.</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot tall"><img loading="lazy" src="telas/22-usuarios-lista.png" alt="Listagem Gerenciamento de Usuários com busca e tabela de usuários desfocada"></div>
+            <figcaption><span class="file">telas/22-usuarios-lista.png</span><span>1440 × 4287</span><span>http://127.0.0.1:8000/users</span><span class="scroll-hint">página longa • dados desfocados</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 23 -->
+    <article class="screen" id="tela-23">
+      <div class="screen-head">
+        <span class="num">23</span>
+        <div>
+          <h3>Criar usuário</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/users/create</code><span class="pill admin">permission role-create</span><span class="method post">POST</span><code>/users → users.store</code></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Formulário de cadastro de usuário (<code>UserController@create</code>, view <code>users.create</code> no
+            layout <code>limpo.app</code> — menu Início, Usuários, APP Android, com “Sair”). Campos: <strong>Nome</strong>,
+            <strong>Email</strong>, <strong>Senha</strong>, <strong>Confirmar Senha</strong> e <strong>Grupo</strong>
+            (select múltiplo com as opções Admin e Solicitante), além do botão <strong>Enviar</strong>.</p>
+            <ul>
+              <li>Validação: nome obrigatório, e-mail válido e único na tabela <code>users</code>, senha obrigatória e igual à confirmação (<code>same:confirm-password</code>).</li>
+              <li>O backend aplica <code>Hash::make</code> na senha, cria o usuário e associa os grupos via <code>assignRole($request->input('roles'))</code>.</li>
+              <li>Após salvar, redireciona para <code>/users</code> com <code>with('Sucesso', 'Usuário Criado com Sucesso')</code>.</li>
+            </ul>
+            <div class="callout bug"><strong>Mensagem de sucesso:</strong> a view <code>users.index</code> verifica <code>Session::get('success')</code> (minúsculo), mas o controller envia a chave <code>Sucesso</code> (maiúscula). Na prática o alerta de sucesso não aparece. O mesmo ocorre no update e no destroy.</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/23-usuarios-criar.png" alt="Formulário de criação de usuário com nome, email, senha, confirmação e grupo"></div>
+            <figcaption><span class="file">telas/23-usuarios-criar.png</span><span>1440 × 900</span><span>http://127.0.0.1:8000/users/create</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 24 -->
+    <article class="screen" id="tela-24">
+      <div class="screen-head">
+        <span class="num">24</span>
+        <div>
+          <h3>Detalhes do usuário</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/users/{id}</code><span class="pill auth">auth (somente)</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p><code>UserController@show</code> carrega <code>User::find($id)</code> e renderiza <code>users.show</code>
+            no layout <code>limpo.app</code>, exibindo apenas <strong>Nome</strong> e <strong>Email</strong> do usuário.
+            A captura mostra o usuário de auditoria temporário (id 252), criado para documentação.</p>
+            <ul>
+              <li>Não exibe grupos/permissões, datas de criação, CPF, telefone ou WhatsApp, nem botões de ação/voltar.</li>
+              <li>A rota declara apenas <code>auth</code> no arquivo de rotas e o construtor do <code>UserController</code> não inclui <code>show</code> em nenhum middleware de permissão.</li>
+            </ul>
+            <div class="callout bug"><strong>Exposição de dados:</strong> qualquer usuário autenticado (mesmo sem permissão de administrador) consegue acessar <code>/users/{id}</code> e ler nome e e-mail de qualquer conta alterando o ID na URL. O mesmo vale para <code>/roles/{role}</code> (<code>RoleController@show</code> só tem <code>auth</code>).</div>
+            <div class="callout info"><strong>Limpeza:</strong> o usuário 252 (<code>doc.auditoria@cerinter.local</code>) foi removido ao final da documentação; os dados pessoais reais da base não foram expostos na captura 22 por causa do desfoque.</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/24-usuarios-detalhes.png" alt="Detalhes do usuário mostrando nome e email do usuário de auditoria temporário"></div>
+            <figcaption><span class="file">telas/24-usuarios-detalhes.png</span><span>1440 × 900</span><span>http://127.0.0.1:8000/users/252</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 25 -->
+    <article class="screen" id="tela-25">
+      <div class="screen-head">
+        <span class="num">25</span>
+        <div>
+          <h3>Editar usuário</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/users/{id}/edit</code><span class="pill admin">permission role-edit</span><span class="method res">PUT/PATCH</span><code>/users/{id} → users.update</code></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Formulário de edição de usuário (<code>UserController@edit</code>, view <code>users.edit</code> no layout
+            limpo), com os mesmos campos do cadastro: <strong>Nome</strong>, <strong>Email</strong>, <strong>Senha</strong>,
+            <strong>Confirmar Senha</strong> e <strong>Grupo</strong> (Admin/Solicitante), além de <strong>Enviar</strong>.</p>
+            <ul>
+              <li>Validação: nome obrigatório; e-mail válido e único ignorando o próprio id; senha opcional, mas se preenchida precisa ser igual à confirmação.</li>
+              <li>No update, senha vazia é removida do array (<code>Arr::except</code>); senha preenchida é novamente hasheada.</li>
+              <li>Os vínculos anteriores são apagados de <code>model_has_roles</code> e os grupos enviados são reatribuídos com <code>assignRole</code>.</li>
+              <li>Redireciona para <code>/users</code> com a chave de flash <code>Sucesso</code> (não exibida — ver tela 23).</li>
+            </ul>
+            <div class="callout info"><strong>Uso prático:</strong> esta é a tela usada para corrigir o problema dos usuários cadastrados via <code>/register</code>, que nascem sem grupo: o administrador abre o usuário, marca o grupo desejado e envia. O usuário de auditoria 252 aparece nos campos (capturado e posteriormente excluído).</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/25-usuarios-editar.png" alt="Formulário de edição de usuário com nome, email, senha e grupo"></div>
+            <figcaption><span class="file">telas/25-usuarios-editar.png</span><span>1440 × 900</span><span>http://127.0.0.1:8000/users/252/edit</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 26 -->
+    <article class="screen" id="tela-26">
+      <div class="screen-head">
+        <span class="num">26</span>
+        <div>
+          <h3>Gerenciamento de Grupos (listagem)</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/roles</code><span class="pill admin">permission role-*</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Lista os grupos/perfis de permissão (<code>RoleController@index</code>, view <code>roles.index</code> no
+            layout administrativo). Título “Gerenciamento de Grupos”, botão verde <strong>“Criar Novo Grupo”</strong>
+            (visível com <code>@can('role-create')</code>) e tabela com colunas <strong>X</strong> (número da linha),
+            <strong>Nome</strong> e <strong>Ação</strong>.</p>
+            <ul>
+              <li>Grupos presentes na base: <strong>Solicitante</strong> (linha 1, id 2) e <strong>Admin</strong> (linha 2, id 1). Os números “1/2” são a numeração sequencial da view, não o ID.</li>
+              <li>Ações: “Mostrar” (<code>/roles/{id}</code>), “Editar” (<code>/roles/{id}/edit</code>) e “Delete” (POST <code>DELETE /roles/{id}</code>, visível com <code>@can('role-delete')</code>).</li>
+              <li>Não há ordenação explícita nem paginação; a listagem usa <code>$roles->render()</code> apenas se houver paginação.</li>
+            </ul>
+            <div class="callout warn"><strong>Gate de permissões:</strong> a rota <code>/roles</code> exige permissões <code>role-list|role-create|role-edit|role-delete</code>. O grupo Admin possui as 12 permissões do sistema (role, solicitante e administrador), enquanto o grupo Solicitante possui as 4 permissões <code>solicitante-*</code>.</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/26-grupos-lista.png" alt="Listagem Gerenciamento de Grupos com Solicitante e Admin"></div>
+            <figcaption><span class="file">telas/26-grupos-lista.png</span><span>1440 × 900</span><span>http://127.0.0.1:8000/roles</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 27 -->
+    <article class="screen" id="tela-27">
+      <div class="screen-head">
+        <span class="num">27</span>
+        <div>
+          <h3>Criar grupo</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/roles/create</code><span class="pill admin">permission role-create</span><span class="method post">POST</span><code>/roles → roles.store</code></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Formulário “Criar Novo Grupo” (<code>RoleController@create</code>, view <code>roles.create</code>),
+            com botão “Voltar” para a listagem, campo <strong>Nome</strong> e lista de caixas de seleção
+            <strong>Permissão</strong> contendo as 12 permissões existentes:</p>
+            <ul>
+              <li><code>role-list</code>, <code>role-create</code>, <code>role-edit</code>, <code>role-delete</code></li>
+              <li><code>solicitante-list</code>, <code>solicitante-create</code>, <code>solicitante-edit</code>, <code>solicitante-delete</code></li>
+              <li><code>administrador-list</code>, <code>administrador-create</code>, <code>administrador-edit</code>, <code>administrador-delete</code></li>
+            </ul>
+            <p>Botão <strong>Cadastrar</strong> envia POST para <code>/roles</code>.</p>
+            <div class="callout info"><strong>Validação e efeito:</strong> nome obrigatório e único; pelo menos uma permissão obrigatória; o controller cria o role e executa <code>syncPermissions()</code>. A view estende <code>layouts.app</code> (menu público), e não o layout administrativo — uma inconsistência visual das telas de roles.</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/27-grupos-criar.png" alt="Formulário Criar Novo Grupo com nome e 12 permissões"></div>
+            <figcaption><span class="file">telas/27-grupos-criar.png</span><span>1440 × 900</span><span>http://127.0.0.1:8000/roles/create</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 28 -->
+    <article class="screen" id="tela-28">
+      <div class="screen-head">
+        <span class="num">28</span>
+        <div>
+          <h3>Detalhes do grupo</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/roles/{id}</code><span class="pill auth">auth (somente)</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Exibe os dados do grupo selecionado (<code>RoleController@show</code>, view <code>roles.show</code>):
+            título “Mostrar Grupo”, botão “Voltar”, <strong>Nome</strong> e a lista de <strong>Permissões</strong>
+            associadas, separadas por vírgula.</p>
+            <ul>
+              <li>A captura mostra o grupo <strong>Admin</strong> (id 1) com as 12 permissões (role, solicitante e administrador).</li>
+              <li>Layout público (<code>layouts.app</code>) com menu Início, Administrador, Solicitante, Registro de Usuário, Esqueci minha Senha, APP Android.</li>
+            </ul>
+            <div class="callout bug"><strong>Acesso:</strong> a rota tem apenas middleware <code>auth</code>; o construtor de <code>RoleController</code> não restringe <code>show</code>. Qualquer usuário autenticado pode consultar qualquer grupo via URL. A tela também exibe permissões sem formatação amigável (nomes técnicos separados por vírgula, com vírgula final).</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/28-grupos-detalhes.png" alt="Tela Mostrar Grupo exibindo o grupo Admin e suas permissões"></div>
+            <figcaption><span class="file">telas/28-grupos-detalhes.png</span><span>1440 × 900</span><span>http://127.0.0.1:8000/roles/1</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 29 -->
+    <article class="screen" id="tela-29">
+      <div class="screen-head">
+        <span class="num">29</span>
+        <div>
+          <h3>Editar grupo</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/roles/{id}/edit</code><span class="pill admin">permission role-edit</span><span class="method res">PUT/PATCH</span><code>/roles/{id} → roles.update</code></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Formulário “Editar Grupo” (<code>RoleController@edit</code>, view <code>roles.edit</code>), com botão
+            “Voltar”, campo <strong>Nome</strong> preenchido (Admin na captura) e as 12 permissões em checkboxes
+            pré-marcadas conforme o grupo, além do botão <strong>Enviar</strong>.</p>
+            <ul>
+              <li>Envia PUT/PATCH para <code>/roles/{id}</code>. Valida nome obrigatório e permissão obrigatória, atualiza o role e sincroniza as permissões (<code>syncPermissions</code>).</li>
+              <li>Redireciona para <code>/roles</code> com flash <code>success</code> — na view <code>roles.index</code> a mensagem é exibida corretamente.</li>
+              <li>Assim como criar/detalhar, usa o layout público em vez do administrativo; a captura tem 1.021 px de altura.</li>
+            </ul>
+            <div class="callout warn"><strong>Cuidado operacional:</strong> remover permissões do grupo Admin pode bloquear o próprio administrador de acessar usuários, grupos e telas administrativas (<code>role-*</code> / <code>administrador-*</code>). Não há confirmação ou proteção contra retirar o último acesso administrativo.</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/29-grupos-editar.png" alt="Formulário Editar Grupo com nome Admin e permissões marcadas"></div>
+            <figcaption><span class="file">telas/29-grupos-editar.png</span><span>1440 × 1021</span><span>http://127.0.0.1:8000/roles/1/edit</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+  </section>
+  <!-- ============================================================ -->
+  <section class="block" id="relatorios-monitoramento">
+    <h2><span class="sec-no">6</span> Relatórios, monitoramento, alerta e exportação (telas 30–35 e 38)</h2>
+    <p class="intro">
+      Ferramentas administrativas de acompanhamento e saída de dados: relatório consolidado dos checklists,
+      monitoramento em tempo real, alerta sonoro, limpeza do monitoramento, exportação Excel e a tela de sucesso
+      gravada a cada nova solicitação.
+    </p>
+
+    <!-- 30 -->
+    <article class="screen" id="tela-30">
+      <div class="screen-head">
+        <span class="num">30</span>
+        <div>
+          <h3>Relatório de Checklists Solicitados</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/relatorio</code><span class="pill admin">administrador-*</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Painel de indicadores calculados em tempo real a partir da tabela <code>checklist</code>
+            (<code>RelatorioController@index</code> → <code>Relatorio::resumo()</code>, view <code>relatorio.index</code>
+            no layout administrativo). São exibidos círculos coloridos com valores e legendas:</p>
+            <ul>
+              <li><strong>Total de Solicitações de Checklist Transporte Seguro</strong>: 2.874</li>
+              <li><strong>Pacientes Homens</strong>: 1.530 • <strong>Pacientes Mulheres</strong>: 1.344</li>
+              <li><strong>Pacientes Gestantes</strong>: 70</li>
+              <li><strong>Pacientes Crianças (&lt;13 anos)</strong>: 492</li>
+              <li><strong>Pacientes Adolescentes (&gt;12 e &lt;18 anos)</strong>: 65</li>
+              <li><strong>Pacientes Adultos (≥18 e &lt;60 anos)</strong>: 987</li>
+              <li><strong>Pacientes Idosos (≥60 anos)</strong>: 1.330</li>
+              <li><strong>Pacientes Acima do Peso (IMC ≥ 25)</strong>: 1.387</li>
+              <li><strong>Pacientes Vacinados (Covid-19)</strong>: 948</li>
+              <li><strong>Disfunção Renal Aguda (Sim)</strong>: 634</li>
+            </ul>
+            <p>Na seção <strong>CLASSIFICAÇÃO DE RISCO DO TRANSPORTE</strong>: Risco Baixo 207, Risco Médio 1.054 e Risco Alto 1.594. O rodapé explica: “Cálculo do peso ideal baseado no IMC (peso / altura²), considerando acima do peso IMC maior ou igual a 25.”</p>
+            <div class="callout info"><strong>Regras de cálculo:</strong> sexo e gestante são comparados normalizando texto (<code>LOWER(TRIM(...))</code>); idades usam <code>CAST(idade AS SIGNED)</code>; peso e altura aceitam formatos como “kg”, “g”, “cm”, “m” e texto livre; vacinação Covid é interpretada por palavras-chave em <code>vacina</code>. O IMC é calculado em PHP por lote de 500 registros. Os números refletem a base no momento da captura e mudam conforme novos checklists são cadastrados.</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot tall"><img loading="lazy" src="telas/30-relatorio.png" alt="Relatório com círculos de indicadores de checklists, perfil dos pacientes e classificação de risco"></div>
+            <figcaption><span class="file">telas/30-relatorio.png</span><span>1440 × 1519</span><span>http://127.0.0.1:8000/relatorio</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 31 -->
+    <article class="screen" id="tela-31">
+      <div class="screen-head">
+        <span class="num">31</span>
+        <div>
+          <h3>Solicitações em Tempo Real</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/temporeal</code><span class="pill admin">administrador-*</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Monitor de novas solicitações (<code>tempoRealController@index</code>, view <code>emtemporeal.index</code>
+            no layout administrativo). Exibe o texto “Dados em tempo Real com Delay de 5 Segundos”, imagens
+            animadas (<code>img/5.gif</code> e <code>img/4.gif</code>) e o card “Transporte Terrestre” com ambulância
+            e <code>img/3.gif</code>.</p>
+            <ul>
+              <li>Um script recarrega a página automaticamente a cada <strong>5 segundos</strong> (<code>setTimeout('location.reload(true)', 5000)</code>).</li>
+              <li>Consulta <code>monitoramento::all()</code>: quando vazio, mostra “Nenhuma Solicitação foi Encontrada” (estado da captura, após a limpeza da tabela).</li>
+              <li>Quando existe pelo menos um registro, o código executa <code>echo redirect()->route('sound.index')</code>.</li>
+            </ul>
+            <div class="callout bug"><strong>Redirecionamento indevido:</strong> <code>redirect()</code> devolve um objeto <code>RedirectResponse</code>; o <code>echo</code> apenas imprime a representação textual do objeto no HTML — não envia cabeçalho HTTP de redirecionamento nem redireciona o navegador. Na prática o usuário não é levado ao alerta sonoro automaticamente. Além disso, o loop que lista os registros gera <code>&lt;tr&gt;</code> fora de qualquer tabela.</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/31-tempo-real.png" alt="Tela Dados em tempo Real com Delay de 5 Segundos exibindo Nenhuma Solicitação foi Encontrada"></div>
+            <figcaption><span class="file">telas/31-tempo-real.png</span><span>1440 × 900</span><span>http://127.0.0.1:8000/temporeal (monitoramento vazio)</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 32 -->
+    <article class="screen" id="tela-32">
+      <div class="screen-head">
+        <span class="num">32</span>
+        <div>
+          <h3>Alerta sonoro</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/sound</code><span class="pill admin">administrador-*</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Página de alerta sonoro (<code>soundController@index</code>, view <code>sound.index</code> no layout
+            administrativo). O conteúdo é um elemento <code>&lt;audio autoplay controls&gt;</code> com o arquivo
+            <code>mp3/mp3.mp3</code> (≈ 2,4 MB; o arquivo existe em <code>public/mp3/</code>) e um script que recarrega a
+            página a cada <strong>30 segundos</strong>.</p>
+            <ul>
+              <li>Visualmente a área de conteúdo fica vazia além do player de áudio posicionado no topo; o menu administrativo e o rodapé permanecem.</li>
+              <li>A rota não está no menu lateral; o acesso se dá por URL direta ou pelo (falho) redirecionamento de <code>/temporeal</code>.</li>
+              <li>Não há controle de “já tocou” ou verificação de novos registros: com a página aberta o áudio tenta tocar e recarregar continuamente.</li>
+            </ul>
+            <div class="callout warn"><strong>Autoplay:</strong> navegadores modernos bloqueiam áudio com autoplay sem interação do usuário. Para o alerta funcionar na prática, é necessário permitir autoplay para o site ou clicar no player. A captura foi feita com a política de autoplay liberada no Chrome headless, por isso o player aparece no topo.</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/32-alerta-sonoro.png" alt="Tela de alerta sonoro com player de áudio no topo e layout administrativo"></div>
+            <figcaption><span class="file">telas/32-alerta-sonoro.png</span><span>1440 × 900</span><span>http://127.0.0.1:8000/sound</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 33 -->
+    <article class="screen" id="tela-33">
+      <div class="screen-head">
+        <span class="num">33</span>
+        <div>
+          <h3>Zerar monitoramento</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/apaga</code><span class="pill admin">administrador-*</span><span class="pill warn">efeito destrutivo via GET</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Rota ligada ao item de menu “Zerar monitoramento”. A view <code>apaga.index</code> (layout
+            administrativo) executa <code>monitoramento::truncate()</code> durante a renderização e imprime
+            “Dados do monitoramento Apagados com Sucesso”.</p>
+            <ul>
+              <li>Ela limpa imediatamente a tabela <code>monitoramento</code> (fila que alimenta <code>/temporeal</code> e <code>/sound</code>), sem confirmação e sem formulário.</li>
+              <li>O controller <code>apagaController</code> só possui <code>index</code>; a rota é um resource com <code>store/create/show/edit/update/destroy</code> sem implementação.</li>
+            </ul>
+            <div class="callout bug"><strong>Segurança / semântica HTTP:</strong> uma operação de escrita destrutiva (TRUNCATE) é disparada por <code>GET</code>. Qualquer requisição GET à URL — inclusive um simples link, um prefetch do navegador ou <code>&lt;img src="/apaga"&gt;</code> — apaga os dados. O ideal seria um POST/DELETE com CSRF e confirmação. A rota exige permissão administrativa, mas GETs não são protegidos por token CSRF.</div>
+            <div class="callout info"><strong>Estado após a documentação:</strong> a tabela foi limpa antes e depois das capturas; o banco ficou com 0 registros em <code>monitoramento</code>, como estava originalmente.</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/33-zerar-monitoramento.png" alt="Tela Zerar monitoramento com mensagem Dados do monitoramento Apagados com Sucesso"></div>
+            <figcaption><span class="file">telas/33-zerar-monitoramento.png</span><span>1440 × 900</span><span>http://127.0.0.1:8000/apaga</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 34 -->
+    <article class="screen" id="tela-34">
+      <div class="screen-head">
+        <span class="num">34</span>
+        <div>
+          <h3>Exportar CheckList em Excel</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/import_export</code><span class="pill admin">administrador-*</span><span class="pill">download /export</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Tela “Exporta CheckLisT EXCEL” (<code>Import_Export_Controller@index</code>, view
+            <code>import.blade.php</code>). Contém apenas o botão/link <strong>“Exportar Arquivo”</strong>, que aponta
+            para <code>GET /export</code>.</p>
+            <ul>
+              <li><code>/export</code> usa <code>Maatwebsite\Excel</code> com <code>App\Exports\ExportUsers</code> e baixa o arquivo <code>CheckList_Seguro.xlsx</code>, contendo <code>Checklist::all()</code> (todos os registros da tabela <code>checklist</code>).</li>
+              <li>A rota exige apenas <code>auth</code> (sem middleware de permissão), embora a tela <code>/import_export</code> exija permissões administrativas.</li>
+              <li>A view estende <code>layouts.app</code> (menu público), exibindo “Início / Administrador / Solicitante / Registro de Usuário / ...” mesmo para administradores.</li>
+            </ul>
+            <div class="callout warn"><strong>Importação incompleta:</strong> existe a rota <code>POST /import</code> (mapeada para <code>Import_Export_Controller@import</code>), mas a view não tem campo de upload de arquivo nem botão de envio — o formulário só contém o link de exportação. Além disso, <code>ImportUsers</code> (usado pelo import) não foi localizado como classe de importação coerente com checklists; o fluxo de importação não está operacional pela interface.</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/34-exportar-checklist-excel.png" alt="Tela Exporta CheckLisT EXCEL com botão Exportar Arquivo"></div>
+            <figcaption><span class="file">telas/34-exportar-checklist-excel.png</span><span>1440 × 900</span><span>http://127.0.0.1:8000/import_export</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 35 -->
+    <article class="screen" id="tela-35">
+      <div class="screen-head">
+        <span class="num">35</span>
+        <div>
+          <h3>Exportar Pacientes em Excel</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/import_exportpacie</code><span class="pill auth">auth</span><span class="pill">download /exportpacie</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Tela “Exporta Pacientes EXCEL” (<code>Import_Export_ControllerPacie@importExport</code>, view
+            <code>importPaciente.blade.php</code>). Assim como a tela 34, oferece o botão <strong>“Exportar Arquivo”</strong>,
+            agora apontando para <code>GET /exportpacie</code>.</p>
+            <ul>
+              <li><code>/exportpacie</code> baixa <code>Pacientes.xlsx</code> usando <code>App\Exports\ExportPacie</code>.</li>
+              <li>Apesar do nome “Pacientes”, <code>ExportPacie::collection()</code> também retorna <code>Checklist::all()</code> — ou seja, exporta a mesma origem de dados do checklist, e não uma tabela separada de pacientes.</li>
+              <li>A rota <code>/exportpacie</code> exige apenas <code>auth</code>; a view estende <code>layouts.app</code> (menu público).</li>
+              <li>O construtor do controller exige permissões administrativas em <code>index</code>/<code>show</code>, mas a rota usada é <code>importExport</code>, sem essa restrição no construtor.</li>
+            </ul>
+            <div class="callout warn"><strong>Importação incompleta:</strong> a rota <code>POST /importpacie</code> existe e <code>App\Imports\ImportPacie</code> tenta gravar no model <code>Pacientes</code> (campos como <code>categorias_id</code>, <code>solicitacao</code>, <code>cns</code>, <code>nomedousuario</code>, <code>municipio</code> etc.), mas não há campo de upload na tela. O método <code>index()</code> do controller está vazio e não é roteado.</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/35-exportar-pacientes-excel.png" alt="Tela Exporta Pacientes EXCEL com botão Exportar Arquivo"></div>
+            <figcaption><span class="file">telas/35-exportar-pacientes-excel.png</span><span>1440 × 900</span><span>http://127.0.0.1:8000/import_exportpacie</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 38 -->
+    <article class="screen" id="tela-38">
+      <div class="screen-head">
+        <span class="num">38</span>
+        <div>
+          <h3>Sucesso no cadastro / registro de monitoramento</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/sucesso</code><span class="pill admin">administrador-*</span><span class="pill">view monitoramento.index</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Página “CheckList de Transporte cadastrado com Sucesso”, renderizada pela view
+            <code>monitoramento.index</code> (<code>MonitoramentoController@index</code>). Além da mensagem, a própria
+            view executa <code>monitoramento::insert(['solicitacao' => 'Chegou Nova Solicitacao'])</code> a cada
+            carregamento.</p>
+            <ul>
+              <li>É a tela retornada pelos <code>store</code> de <code>/checklist</code>, <code>/terrestre</code> e <code>/aerio</code> (<code>return view('monitoramento.index')</code>) — portanto cada nova solicitação grava uma linha na tabela <code>monitoramento</code>, que depois aparece em <code>/temporeal</code>/<code>/sound</code>.</li>
+              <li>Acessar <code>GET /sucesso</code> diretamente também insere um novo registro de monitoramento, mesmo sem cadastro algum (efeito colateral em GET).</li>
+              <li>Usa o layout do solicitante (<code>layouts3.app</code>), embora a rota <code>/sucesso</code> pertença ao resource administrativo <code>MonitoramentoController</code> e exija permissão <code>administrador-*</code> e, no caso de POST, <code>administrador-create</code>.</li>
+            </ul>
+            <div class="callout warn"><strong>Limpeza:</strong> a linha inserida durante a captura de <code>/sucesso</code> foi removida com <code>TRUNCATE TABLE monitoramento</code> ao final do trabalho; a tabela voltou a ficar vazia (0 registros), assim como antes.</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot"><img loading="lazy" src="telas/38-monitoramento-sucesso.png" alt="Tela de sucesso CheckList de Transporte cadastrado com Sucesso no layout do solicitante"></div>
+            <figcaption><span class="file">telas/38-monitoramento-sucesso.png</span><span>1440 × 900</span><span>http://127.0.0.1:8000/sucesso</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="block" id="cnes">
+    <h2><span class="sec-no">7</span> Hospitais / Dados CNES (telas 36–37)</h2>
+    <p class="intro">
+      Consulta ao Cadastro Nacional de Estabelecimentos de Saúde (DATASUS / Ministério da Saúde), dividida em duas
+      páginas estáticas de estabelecimentos de Santa Catarina, com busca instantânea, detalhamento sob demanda via
+      JSON local/proxy e impressão individual do cartão.
+    </p>
+
+    <!-- 36 -->
+    <article class="screen" id="tela-36">
+      <div class="screen-head">
+        <span class="num">36</span>
+        <div>
+          <h3>Hospitais / Dados CNES — página 1</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/cnes</code><span class="pill admin">administrador-*</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Primeira página da lista de estabelecimentos (<code>CnesController@index</code>, view
+            <code>checklistadm.cnes</code> que inclui <code>cnes_lista</code>). Exibe o título “Hospitais / Dados CNES”,
+            o subtítulo “Cadastro Nacional de Estabelecimentos de Saúde — DATASUS / Ministério da Saúde” e o badge
+            <strong>67 estabelecimentos</strong>.</p>
+            <ul>
+              <li><strong>Busca instantânea:</strong> o campo “Buscar estabelecimento por nome ou código CNES...” filtra no cliente, ignorando acentos e caixa, e atualiza o total e a mensagem “Nenhum estabelecimento encontrado”.</li>
+              <li><strong>Cartões em acordeão:</strong> cada hospital mostra nome e código CNES; ao clicar, abre os detalhes em três blocos — Identificação (razão social, fantasia, CNPJ, natureza jurídica, esfera, gestão, tipo de unidade, nível de hierarquia), Endereço e contato (endereço, CEP, telefone, e-mail, coordenadas, códigos) e Atendimento e estrutura (turno, ambulatório SUS, atendimento hospitalar, centro cirúrgico/obstétrico/neonatal, serviço de apoio, atividade de ensino, última atualização).</li>
+              <li><strong>Origem dos detalhes:</strong> o JS tenta primeiro o JSON local <code>dados/cnes/{codigo}.json</code> (há 175 arquivos em <code>public/dados/cnes/</code>) e, em falha, consulta o proxy <code>/cnes/estabelecimento/{codigo}</code> (cache de 24 h na API pública do CNES).</li>
+              <li><strong>Ações do cartão expandido:</strong> “Imprimir” (imprime apenas aquele cartão, ocultando os demais) e “Ver JSON original” (abre a API pública do Governo em nova aba).</li>
+              <li><strong>Paginação:</strong> links “1” (ativo em <code>/cnes</code>) e “2” (<code>/cnes1</code>).</li>
+            </ul>
+            <div class="callout info"><strong>Sem dados pessoais:</strong> as informações são públicas de estabelecimentos de saúde; a captura mostra a lista fechada (67 cartões, 6.932 px de altura).</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot tall"><img loading="lazy" src="telas/36-cnes-hospitais-pagina1.png" alt="Lista de hospitais CNES página 1 com busca e 67 estabelecimentos"></div>
+            <figcaption><span class="file">telas/36-cnes-hospitais-pagina1.png</span><span>1440 × 6932</span><span>http://127.0.0.1:8000/cnes</span><span class="scroll-hint">página longa</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 37 -->
+    <article class="screen" id="tela-37">
+      <div class="screen-head">
+        <span class="num">37</span>
+        <div>
+          <h3>Hospitais / Dados CNES — página 2</h3>
+          <div class="route-line"><span class="method get">GET</span><code>/cnes1</code><span class="pill admin">administrador-*</span></div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-grid">
+          <div class="screen-desc">
+            <h4>O que a tela faz</h4>
+            <p>Segunda página da listagem CNES (<code>Cnes1Controller@index</code>, mesma view/lista da tela 36),
+            carregando <code>CnesHospitais::pagina2()</code>. O badge indica <strong>112 estabelecimentos</strong> e o link
+            “2” aparece como ativo na paginação.</p>
+            <ul>
+              <li>Comportamento idêntico à página 1: busca instantânea por nome/código, cartões em acordeão com detalhes carregados de JSON local/proxy, botão Imprimir por cartão e link “Ver JSON original”.</li>
+              <li>Totaliza 179 cartões nas duas páginas (67 + 112), correspondendo aos hospitais/estabelecimentos catarinenses carregados em <code>App\Support\CnesHospitais</code>. A base local tem 175 arquivos JSON — alguns códigos podem depender do proxy online.</li>
+              <li>A captura mede 11.288 px de altura (lista completa fechada); a página é longa porém leve, pois os detalhes só são renderizados ao expandir cada cartão.</li>
+            </ul>
+            <div class="callout info"><strong>API proxy:</strong> <code>GET /cnes/estabelecimento/{id}</code> (middleware apenas <code>auth</code>) valida se o código é numérico (422 se não), consulta <code>https://apidadosabertos.saude.gov.br/cnes/estabelecimentos/{id}</code> com timeout de 15 s, guarda em cache por 24 h, devolve 404 se vazio e 502 em falha de rede. O comentário no código explica que o proxy existe porque a API do Governo não envia cabeçalhos CORS.</div>
+          </div>
+          <figure class="shot-fig">
+            <div class="shot tall"><img loading="lazy" src="telas/37-cnes-hospitais-pagina2.png" alt="Lista de hospitais CNES página 2 com 112 estabelecimentos"></div>
+            <figcaption><span class="file">telas/37-cnes-hospitais-pagina2.png</span><span>1440 × 11288</span><span>http://127.0.0.1:8000/cnes1</span><span class="scroll-hint">página longa</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+  </section>
+  <!-- ============================================================ -->
+  <section class="block" id="servicos">
+    <h2><span class="sec-no">8</span> Rotas de serviço: PDF, Excel, APIs e sitemap</h2>
+    <p class="intro">
+      Rotas que não possuem tela própria de navegação: geram arquivos (PDF/XLSX), respondem JSON, alimentam o SEO
+      ou executam autenticação. Todas foram verificadas no código e no <code>route:list</code>; os fluxos de PDF e
+      exportação foram exercitados durante a análise.
+    </p>
+
+    <div class="panel">
+      <h3>Geração de PDF (dompdf)</h3>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Rota</th><th>Controller / View</th><th>Arquivo baixado</th><th>Conteúdo e observações</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><code>GET /pdf</code><br><span class="pill auth">auth</span></td>
+              <td><code>TerrestreControllerPDF@generatePDF</code><br>view <code>terrestre.mypdf</code></td>
+              <td><code>TransporteTerrestre.pdf</code></td>
+              <td>Percorre <code>Terrestre::all()</code> e imprime o relatório de todas as solicitações terrestres (cabeçalho “Central de Transferência / Transporte Terrestre”, dados do paciente, origem, clínica, destino etc.). Sem restrição de permissão além de <code>auth</code>.</td>
+            </tr>
+            <tr>
+              <td><code>GET /aereoPdf</code><br><span class="pill auth">auth</span></td>
+              <td><code>aerioControllerPDF@generatePDF</code><br>view <code>aerio.mypdf</code></td>
+              <td><code>TransporteAereo.pdf</code></td>
+              <td>Percorre <code>aerio::all()</code> e gera o “CheckList de Acionamento Asa Fixa” para todos os registros aéreos (dados de identificação, origem, clínica, suporte, destino, equipe, comandantes etc.).</td>
+            </tr>
+            <tr>
+              <td><code>GET /checklistpdf/{id}</code><br><span class="pill admin">administrador-*</span></td>
+              <td><code>ChecklistControllerPDF@index</code><br>view <code>checklistTransporte.mypdf</code></td>
+              <td><code>ChecklistTransporteSeguro.pdf</code></td>
+              <td>PDF individual de um checklist. A view executa <code>Crypt::decrypt($id)</code>; o link da tela 18 envia o ID criptografado, funcionando. Acessar com ID numérico cru gera exceção de decriptação.</td>
+            </tr>
+            <tr>
+              <td><code>GET /checklistpdfs/{id}</code><br><span class="pill sol">solicitante-*</span></td>
+              <td><code>ChecklistControllerPDFS@index</code><br>view <code>checklistTransporte.mypdf</code></td>
+              <td><code>ChecklistTransporteSeguro.pdf</code></td>
+              <td>Mesmo PDF individual, porém na área do solicitante (botão “Imprimir PDF” da tela 14). Também exige ID criptografado e não valida se o checklist pertence ao usuário logado.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout warn"><strong>Observação:</strong> as views <code>terrestre.mypdf</code> e <code>aerio.mypdf</code> carregam Bootstrap/Font Awesome por caminhos relativos (<code>bootstrap/css/...</code>, <code>font-awesome/...</code>) e imagem <code>img/logo_menor.png</code>; no dompdf o resultado depende desses caminhos públicos. Os PDFs de checklist usam CSS embutido e logo em base64, sendo mais robustos.</div>
+    </div>
+
+    <div class="panel">
+      <h3>Exportação e importação Excel</h3>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Rota</th><th>Método / Controller</th><th>Comportamento</th></tr></thead>
+          <tbody>
+            <tr><td><code>GET /import_export</code></td><td><code>Import_Export_Controller@index</code></td><td>Tela 34 (“Exporta CheckLisT EXCEL”); exige permissões administrativas.</td></tr>
+            <tr><td><code>GET /export</code></td><td><code>Import_Export_Controller@export</code></td><td>Download <code>CheckList_Seguro.xlsx</code> com <code>ExportUsers</code> → <code>Checklist::all()</code>; exige apenas <code>auth</code>.</td></tr>
+            <tr><td><code>POST /import</code></td><td><code>Import_Export_Controller@import</code></td><td>Importa o arquivo enviado via <code>ImportUsers</code> (que cria <code>User</code> com <code>name</code>, <code>email</code> e <code>password</code> em texto puro). Não há campo de upload na tela 34.</td></tr>
+            <tr><td><code>GET /import_exportpacie</code></td><td><code>Import_Export_ControllerPacie@importExport</code></td><td>Tela 35 (“Exporta Pacientes EXCEL”); sem middleware de permissão na rota (apenas <code>auth</code>).</td></tr>
+            <tr><td><code>GET /exportpacie</code></td><td><code>Import_Export_ControllerPacie@export</code></td><td>Download <code>Pacientes.xlsx</code> com <code>ExportPacie</code> → também <code>Checklist::all()</code>.</td></tr>
+            <tr><td><code>POST /importpacie</code></td><td><code>Import_Export_ControllerPacie@import</code></td><td>Importa via <code>ImportPacie</code> para o model <code>Pacientes</code> (colunas <code>categorias_id</code>, <code>solicitacao</code>, <code>cns</code>, <code>nomedousuario</code>, <code>municipio</code>, etc.). Não há campo de upload na tela 35.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>APIs JSON, sitemap e downloads estáticos</h3>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Rota</th><th>Middleware</th><th>Descrição</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><code>GET /cnes/estabelecimento/{id}</code></td>
+              <td><code>auth</code> (web)</td>
+              <td>Proxy JSON para a API pública do CNES/DATASUS. Valida <code>ctype_digit($id)</code> (senão 422 “Código CNES inválido”), tenta <code>Cache::remember("cnes:estabelecimento:{id}", 24h)</code>, consulta a API com timeout de 15 s, retorna o JSON do estabelecimento (404 se vazio; 502 com mensagem amigável em falha). Usado como contingência pelo JS das telas 36/37.</td>
+            </tr>
+            <tr>
+              <td><code>GET /api/user</code></td>
+              <td><code>api</code>, <code>auth:api</code></td>
+              <td>Definida em <code>routes/api.php</code>; usa o guard <code>api</code> do tipo <code>token</code> (não sessão) e retorna o usuário autenticado em JSON. Requer token válido do usuário; sem token retorna 401.</td>
+            </tr>
+            <tr>
+              <td><code>GET /sitemap.xml</code></td>
+              <td>público</td>
+              <td>Closure que monta um XML (view <code>seo.sitemap</code>) com <code>Content-Type: application/xml; charset=UTF-8</code>, contendo a URL base de <code>config('seo.url')</code> (env <code>APP_URL</code>, padrão <code>https://www.cerintersc.com.br</code>) com <code>lastmod</code> baseado na data de modificação de <code>home.blade.php</code>, <code>changefreq=weekly</code> e <code>priority=1.0</code>. Nome de rota: <code>sitemap</code>.</td>
+            </tr>
+            <tr>
+              <td><code>GET /app-android</code></td>
+              <td>público</td>
+              <td>Página 06; os cartões baixam <code>public/android/CerinterSC-1.0.0-debug.apk</code> e <code>public/android/CerinterSC-1.0.0-release.apk</code>.</td>
+            </tr>
+            <tr>
+              <td><code>GET /sound</code> / <code>mp3/mp3.mp3</code></td>
+              <td><code>auth</code> + permissão admin</td>
+              <td>Player de áudio (tela 32) com arquivo estático <code>public/mp3/mp3.mp3</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="block" id="catalogo-rotas">
+    <h2><span class="sec-no">9</span> Catálogo completo das 154 rotas</h2>
+    <p class="intro">
+      Saída de <code>php artisan route:list --except-vendor --json</code> (154 rotas web + API; rotas de vendor do
+      Laravel omitidas). O status <span class="status ok">Implementado</span> indica que o método acionado existe no
+      controller; <span class="status no">Não implementado</span> indica que o método <code>create</code>/<code>edit</code>/<code>show</code>/<code>update</code>/<code>destroy</code>/<code>store</code> não existe no controller e a rota resulta em
+      <code>BadMethodCallException</code> (HTTP 500) se acessada. <span class="status cl">Closure</span> são rotas
+      definidas por função anônima em <code>routes/web.php</code> ou <code>routes/api.php</code>.
+    </p>
+    <div class="route-tools">
+      <input type="search" id="routeFilter" placeholder="Filtrar rotas por URI, método, controller, middleware ou status…" aria-label="Filtrar rotas">
+      <span class="count" id="routeCount">154 rotas</span>
+    </div>
+    <div class="table-wrap" style="max-height:78vh">
+      <table class="data" id="routeTable">
+        <thead>
+          <tr><th>Método</th><th>URI</th><th>Ação / Controller</th><th>Middleware</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+<tr><td><span class="method get">GET</span></td><td><code>/api/user</code></td><td><code>Closure</code></td><td><code>auth:api</code></td><td><span class="status cl">Closure</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>//</code></td><td><code>Closure</code></td><td><span class="small muted">—</span></td><td><span class="status cl">Closure</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/sitemap.xml</code></td><td><code>Closure</code></td><td><span class="small muted">—</span></td><td><span class="status cl">Closure</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/login</code></td><td><code>Auth\LoginController@showLoginForm</code></td><td><code>guest</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/login</code></td><td><code>Auth\LoginController@login</code></td><td><code>guest</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/logout</code></td><td><code>Auth\LoginController@logout</code></td><td><span class="small muted">—</span></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/register</code></td><td><code>Auth\RegisterController@showRegistrationForm</code></td><td><code>guest</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/register</code></td><td><code>Auth\RegisterController@register</code></td><td><code>guest</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/password/reset</code></td><td><code>Auth\ForgotPasswordController@showLinkRequestForm</code></td><td><span class="small muted">—</span></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/password/email</code></td><td><code>Auth\ForgotPasswordController@sendResetLinkEmail</code></td><td><span class="small muted">—</span></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/password/reset/{token}</code></td><td><code>Auth\ResetPasswordController@showResetForm</code></td><td><span class="small muted">—</span></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/password/reset</code></td><td><code>Auth\ResetPasswordController@reset</code></td><td><span class="small muted">—</span></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/password/confirm</code></td><td><code>Auth\ConfirmPasswordController@showConfirmForm</code></td><td><code>auth</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/password/confirm</code></td><td><code>Auth\ConfirmPasswordController@confirm</code></td><td><code>auth</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/home</code></td><td><code>HomeController@index</code></td><td><code>auth</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/app-android</code></td><td><code>Closure</code></td><td><span class="small muted">—</span></td><td><span class="status cl">Closure</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/roles</code></td><td><code>RoleController@index</code></td><td><code>auth</code> <code>permission:role-list|role-create|role-edit|role-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/roles/create</code></td><td><code>RoleController@create</code></td><td><code>auth</code> <code>permission:role-create</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/roles</code></td><td><code>RoleController@store</code></td><td><code>auth</code> <code>permission:role-list|role-create|role-edit|role-delete</code> <code>permission:role-create</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/roles/{role}</code></td><td><code>RoleController@show</code></td><td><code>auth</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/roles/{role}/edit</code></td><td><code>RoleController@edit</code></td><td><code>auth</code> <code>permission:role-edit</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method res">PUT|PATCH</span></td><td><code>/roles/{role}</code></td><td><code>RoleController@update</code></td><td><code>auth</code> <code>permission:role-edit</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method res">DELETE</span></td><td><code>/roles/{role}</code></td><td><code>RoleController@destroy</code></td><td><code>auth</code> <code>permission:role-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/users</code></td><td><code>UserController@index</code></td><td><code>auth</code> <code>permission:role-list|role-create|role-edit|role-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/users/create</code></td><td><code>UserController@create</code></td><td><code>auth</code> <code>permission:role-create</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/users</code></td><td><code>UserController@store</code></td><td><code>auth</code> <code>permission:role-list|role-create|role-edit|role-delete</code> <code>permission:role-create</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/users/{user}</code></td><td><code>UserController@show</code></td><td><code>auth</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/users/{user}/edit</code></td><td><code>UserController@edit</code></td><td><code>auth</code> <code>permission:role-edit</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method res">PUT|PATCH</span></td><td><code>/users/{user}</code></td><td><code>UserController@update</code></td><td><code>auth</code> <code>permission:role-edit</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method res">DELETE</span></td><td><code>/users/{user}</code></td><td><code>UserController@destroy</code></td><td><code>auth</code> <code>permission:role-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/solicitante</code></td><td><code>SolicitanteController@index</code></td><td><code>auth</code> <code>permission:solicitante-list|solicitante-create|solicitante-edit|solicitante-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/solicitante/create</code></td><td><code>SolicitanteController@create</code></td><td><code>auth</code> <code>permission:solicitante-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/solicitante</code></td><td><code>SolicitanteController@store</code></td><td><code>auth</code> <code>permission:solicitante-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/solicitante/{solicitante}</code></td><td><code>SolicitanteController@show</code></td><td><code>auth</code> <code>permission:solicitante-list|solicitante-create|solicitante-edit|solicitante-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/solicitante/{solicitante}/edit</code></td><td><code>SolicitanteController@edit</code></td><td><code>auth</code> <code>permission:solicitante-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">PUT|PATCH</span></td><td><code>/solicitante/{solicitante}</code></td><td><code>SolicitanteController@update</code></td><td><code>auth</code> <code>permission:solicitante-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">DELETE</span></td><td><code>/solicitante/{solicitante}</code></td><td><code>SolicitanteController@destroy</code></td><td><code>auth</code> <code>permission:solicitante-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/terrestre</code></td><td><code>TerrestreController@index</code></td><td><code>auth</code> <code>permission:solicitante-list|solicitante-create|solicitante-edit|solicitante-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/terrestre/create</code></td><td><code>TerrestreController@create</code></td><td><code>auth</code> <code>permission:solicitante-create</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/terrestre</code></td><td><code>TerrestreController@store</code></td><td><code>auth</code> <code>permission:solicitante-create</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/terrestre/{terrestre}</code></td><td><code>TerrestreController@show</code></td><td><code>auth</code> <code>permission:solicitante-list|solicitante-create|solicitante-edit|solicitante-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/terrestre/{terrestre}/edit</code></td><td><code>TerrestreController@edit</code></td><td><code>auth</code> <code>permission:solicitante-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">PUT|PATCH</span></td><td><code>/terrestre/{terrestre}</code></td><td><code>TerrestreController@update</code></td><td><code>auth</code> <code>permission:solicitante-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">DELETE</span></td><td><code>/terrestre/{terrestre}</code></td><td><code>TerrestreController@destroy</code></td><td><code>auth</code> <code>permission:solicitante-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/terrestreadm</code></td><td><code>TerrestreControlleradm@index</code></td><td><code>auth</code> <code>permission:administrador-list|administrador-create|administrador-edit|administrador-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/terrestreadm/create</code></td><td><code>TerrestreControlleradm@create</code></td><td><code>auth</code> <code>permission:administrador-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/terrestreadm</code></td><td><code>TerrestreControlleradm@store</code></td><td><code>auth</code> <code>permission:administrador-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/terrestreadm/{terrestreadm}</code></td><td><code>TerrestreControlleradm@show</code></td><td><code>auth</code> <code>permission:administrador-list|administrador-create|administrador-edit|administrador-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/terrestreadm/{terrestreadm}/edit</code></td><td><code>TerrestreControlleradm@edit</code></td><td><code>auth</code> <code>permission:administrador-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">PUT|PATCH</span></td><td><code>/terrestreadm/{terrestreadm}</code></td><td><code>TerrestreControlleradm@update</code></td><td><code>auth</code> <code>permission:administrador-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">DELETE</span></td><td><code>/terrestreadm/{terrestreadm}</code></td><td><code>TerrestreControlleradm@destroy</code></td><td><code>auth</code> <code>permission:administrador-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/checklistadm</code></td><td><code>ChecklistControlleradm@index</code></td><td><code>auth</code> <code>permission:administrador-list|administrador-create|administrador-edit|administrador-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/checklistadm/create</code></td><td><code>ChecklistControlleradm@create</code></td><td><code>auth</code> <code>permission:administrador-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/checklistadm</code></td><td><code>ChecklistControlleradm@store</code></td><td><code>auth</code> <code>permission:administrador-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/checklistadm/{checklistadm}</code></td><td><code>ChecklistControlleradm@show</code></td><td><code>auth</code> <code>permission:administrador-list|administrador-create|administrador-edit|administrador-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/checklistadm/{checklistadm}/edit</code></td><td><code>ChecklistControlleradm@edit</code></td><td><code>auth</code> <code>permission:administrador-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">PUT|PATCH</span></td><td><code>/checklistadm/{checklistadm}</code></td><td><code>ChecklistControlleradm@update</code></td><td><code>auth</code> <code>permission:administrador-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">DELETE</span></td><td><code>/checklistadm/{checklistadm}</code></td><td><code>ChecklistControlleradm@destroy</code></td><td><code>auth</code> <code>permission:administrador-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/aeroadm</code></td><td><code>AeroControlleradm@index</code></td><td><code>auth</code> <code>permission:administrador-list|administrador-create|administrador-edit|administrador-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/aeroadm/create</code></td><td><code>AeroControlleradm@create</code></td><td><code>auth</code> <code>permission:administrador-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/aeroadm</code></td><td><code>AeroControlleradm@store</code></td><td><code>auth</code> <code>permission:administrador-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/aeroadm/{aeroadm}</code></td><td><code>AeroControlleradm@show</code></td><td><code>auth</code> <code>permission:administrador-list|administrador-create|administrador-edit|administrador-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/aeroadm/{aeroadm}/edit</code></td><td><code>AeroControlleradm@edit</code></td><td><code>auth</code> <code>permission:administrador-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">PUT|PATCH</span></td><td><code>/aeroadm/{aeroadm}</code></td><td><code>AeroControlleradm@update</code></td><td><code>auth</code> <code>permission:administrador-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">DELETE</span></td><td><code>/aeroadm/{aeroadm}</code></td><td><code>AeroControlleradm@destroy</code></td><td><code>auth</code> <code>permission:administrador-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/sound</code></td><td><code>soundController@index</code></td><td><code>auth</code> <code>permission:administrador-list|administrador-create|administrador-edit|administrador-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/sound/create</code></td><td><code>soundController@create</code></td><td><code>auth</code> <code>permission:administrador-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/sound</code></td><td><code>soundController@store</code></td><td><code>auth</code> <code>permission:administrador-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/sound/{sound}</code></td><td><code>soundController@show</code></td><td><code>auth</code> <code>permission:administrador-list|administrador-create|administrador-edit|administrador-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/sound/{sound}/edit</code></td><td><code>soundController@edit</code></td><td><code>auth</code> <code>permission:administrador-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">PUT|PATCH</span></td><td><code>/sound/{sound}</code></td><td><code>soundController@update</code></td><td><code>auth</code> <code>permission:administrador-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">DELETE</span></td><td><code>/sound/{sound}</code></td><td><code>soundController@destroy</code></td><td><code>auth</code> <code>permission:administrador-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/checklist</code></td><td><code>ChecklistController@index</code></td><td><code>auth</code> <code>permission:solicitante-list|solicitante-create|solicitante-edit|solicitante-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/checklist/create</code></td><td><code>ChecklistController@create</code></td><td><code>auth</code> <code>permission:solicitante-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/checklist</code></td><td><code>ChecklistController@store</code></td><td><code>auth</code> <code>permission:solicitante-create</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/checklist/{checklist}</code></td><td><code>ChecklistController@show</code></td><td><code>auth</code> <code>permission:solicitante-list|solicitante-create|solicitante-edit|solicitante-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/checklist/{checklist}/edit</code></td><td><code>ChecklistController@edit</code></td><td><code>auth</code> <code>permission:solicitante-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">PUT|PATCH</span></td><td><code>/checklist/{checklist}</code></td><td><code>ChecklistController@update</code></td><td><code>auth</code> <code>permission:solicitante-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">DELETE</span></td><td><code>/checklist/{checklist}</code></td><td><code>ChecklistController@destroy</code></td><td><code>auth</code> <code>permission:solicitante-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/relatorio</code></td><td><code>RelatorioController@index</code></td><td><code>auth</code> <code>permission:administrador-list|administrador-create|administrador-edit|administrador-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/pesquisar</code></td><td><code>ProdutoController@index</code></td><td><code>auth</code> <code>permission:administrador-list|administrador-create|administrador-edit|administrador-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/pesquisar/create</code></td><td><code>ProdutoController@create</code></td><td><code>auth</code> <code>permission:administrador-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/pesquisar</code></td><td><code>ProdutoController@store</code></td><td><code>auth</code> <code>permission:administrador-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/pesquisar/{pesquisar}</code></td><td><code>ProdutoController@show</code></td><td><code>auth</code> <code>permission:administrador-list|administrador-create|administrador-edit|administrador-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/pesquisar/{pesquisar}/edit</code></td><td><code>ProdutoController@edit</code></td><td><code>auth</code> <code>permission:administrador-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">PUT|PATCH</span></td><td><code>/pesquisar/{pesquisar}</code></td><td><code>ProdutoController@update</code></td><td><code>auth</code> <code>permission:administrador-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">DELETE</span></td><td><code>/pesquisar/{pesquisar}</code></td><td><code>ProdutoController@destroy</code></td><td><code>auth</code> <code>permission:administrador-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/buscaUsuario</code></td><td><code>BuscaUsuarioController@index</code></td><td><code>auth</code> <code>permission:administrador-list|administrador-create|administrador-edit|administrador-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/buscaUsuario/create</code></td><td><code>BuscaUsuarioController@create</code></td><td><code>auth</code> <code>permission:administrador-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/buscaUsuario</code></td><td><code>BuscaUsuarioController@store</code></td><td><code>auth</code> <code>permission:administrador-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/buscaUsuario/{buscaUsuario}</code></td><td><code>BuscaUsuarioController@show</code></td><td><code>auth</code> <code>permission:administrador-list|administrador-create|administrador-edit|administrador-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/buscaUsuario/{buscaUsuario}/edit</code></td><td><code>BuscaUsuarioController@edit</code></td><td><code>auth</code> <code>permission:administrador-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">PUT|PATCH</span></td><td><code>/buscaUsuario/{buscaUsuario}</code></td><td><code>BuscaUsuarioController@update</code></td><td><code>auth</code> <code>permission:administrador-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">DELETE</span></td><td><code>/buscaUsuario/{buscaUsuario}</code></td><td><code>BuscaUsuarioController@destroy</code></td><td><code>auth</code> <code>permission:administrador-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/sucesso</code></td><td><code>MonitoramentoController@index</code></td><td><code>auth</code> <code>permission:administrador-list|administrador-create|administrador-edit|administrador-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/sucesso/create</code></td><td><code>MonitoramentoController@create</code></td><td><code>auth</code> <code>permission:administrador-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/sucesso</code></td><td><code>MonitoramentoController@store</code></td><td><code>auth</code> <code>permission:administrador-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/sucesso/{sucesso}</code></td><td><code>MonitoramentoController@show</code></td><td><code>auth</code> <code>permission:administrador-list|administrador-create|administrador-edit|administrador-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/sucesso/{sucesso}/edit</code></td><td><code>MonitoramentoController@edit</code></td><td><code>auth</code> <code>permission:administrador-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">PUT|PATCH</span></td><td><code>/sucesso/{sucesso}</code></td><td><code>MonitoramentoController@update</code></td><td><code>auth</code> <code>permission:administrador-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">DELETE</span></td><td><code>/sucesso/{sucesso}</code></td><td><code>MonitoramentoController@destroy</code></td><td><code>auth</code> <code>permission:administrador-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/cnes/estabelecimento/{id}</code></td><td><code>CnesController@estabelecimento</code></td><td><code>auth</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/cnes</code></td><td><code>CnesController@index</code></td><td><code>auth</code> <code>permission:administrador-list|administrador-create|administrador-edit|administrador-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/cnes/create</code></td><td><code>CnesController@create</code></td><td><code>auth</code> <code>permission:administrador-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/cnes</code></td><td><code>CnesController@store</code></td><td><code>auth</code> <code>permission:administrador-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/cnes/{cne}</code></td><td><code>CnesController@show</code></td><td><code>auth</code> <code>permission:administrador-list|administrador-create|administrador-edit|administrador-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/cnes/{cne}/edit</code></td><td><code>CnesController@edit</code></td><td><code>auth</code> <code>permission:administrador-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">PUT|PATCH</span></td><td><code>/cnes/{cne}</code></td><td><code>CnesController@update</code></td><td><code>auth</code> <code>permission:administrador-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">DELETE</span></td><td><code>/cnes/{cne}</code></td><td><code>CnesController@destroy</code></td><td><code>auth</code> <code>permission:administrador-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/cnes1</code></td><td><code>Cnes1Controller@index</code></td><td><code>auth</code> <code>permission:administrador-list|administrador-create|administrador-edit|administrador-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/cnes1/create</code></td><td><code>Cnes1Controller@create</code></td><td><code>auth</code> <code>permission:administrador-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/cnes1</code></td><td><code>Cnes1Controller@store</code></td><td><code>auth</code> <code>permission:administrador-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/cnes1/{cnes1}</code></td><td><code>Cnes1Controller@show</code></td><td><code>auth</code> <code>permission:administrador-list|administrador-create|administrador-edit|administrador-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/cnes1/{cnes1}/edit</code></td><td><code>Cnes1Controller@edit</code></td><td><code>auth</code> <code>permission:administrador-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">PUT|PATCH</span></td><td><code>/cnes1/{cnes1}</code></td><td><code>Cnes1Controller@update</code></td><td><code>auth</code> <code>permission:administrador-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">DELETE</span></td><td><code>/cnes1/{cnes1}</code></td><td><code>Cnes1Controller@destroy</code></td><td><code>auth</code> <code>permission:administrador-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/aerio</code></td><td><code>aerioController@index</code></td><td><code>auth</code> <code>permission:solicitante-list|solicitante-create|solicitante-edit|solicitante-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/aerio/create</code></td><td><code>aerioController@create</code></td><td><code>auth</code> <code>permission:solicitante-create</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/aerio</code></td><td><code>aerioController@store</code></td><td><code>auth</code> <code>permission:solicitante-create</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/aerio/{aerio}</code></td><td><code>aerioController@show</code></td><td><code>auth</code> <code>permission:solicitante-list|solicitante-create|solicitante-edit|solicitante-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/aerio/{aerio}/edit</code></td><td><code>aerioController@edit</code></td><td><code>auth</code> <code>permission:solicitante-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">PUT|PATCH</span></td><td><code>/aerio/{aerio}</code></td><td><code>aerioController@update</code></td><td><code>auth</code> <code>permission:solicitante-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">DELETE</span></td><td><code>/aerio/{aerio}</code></td><td><code>aerioController@destroy</code></td><td><code>auth</code> <code>permission:solicitante-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/apaga</code></td><td><code>apagaController@index</code></td><td><code>auth</code> <code>permission:administrador-list|administrador-create|administrador-edit|administrador-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/apaga/create</code></td><td><code>apagaController@create</code></td><td><code>auth</code> <code>permission:administrador-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/apaga</code></td><td><code>apagaController@store</code></td><td><code>auth</code> <code>permission:administrador-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/apaga/{apaga}</code></td><td><code>apagaController@show</code></td><td><code>auth</code> <code>permission:administrador-list|administrador-create|administrador-edit|administrador-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/apaga/{apaga}/edit</code></td><td><code>apagaController@edit</code></td><td><code>auth</code> <code>permission:administrador-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">PUT|PATCH</span></td><td><code>/apaga/{apaga}</code></td><td><code>apagaController@update</code></td><td><code>auth</code> <code>permission:administrador-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">DELETE</span></td><td><code>/apaga/{apaga}</code></td><td><code>apagaController@destroy</code></td><td><code>auth</code> <code>permission:administrador-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/temporeal</code></td><td><code>tempoRealController@index</code></td><td><code>auth</code> <code>permission:administrador-list|administrador-create|administrador-edit|administrador-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/temporeal/create</code></td><td><code>tempoRealController@create</code></td><td><code>auth</code> <code>permission:administrador-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/temporeal</code></td><td><code>tempoRealController@store</code></td><td><code>auth</code> <code>permission:administrador-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/temporeal/{temporeal}</code></td><td><code>tempoRealController@show</code></td><td><code>auth</code> <code>permission:administrador-list|administrador-create|administrador-edit|administrador-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/temporeal/{temporeal}/edit</code></td><td><code>tempoRealController@edit</code></td><td><code>auth</code> <code>permission:administrador-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">PUT|PATCH</span></td><td><code>/temporeal/{temporeal}</code></td><td><code>tempoRealController@update</code></td><td><code>auth</code> <code>permission:administrador-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">DELETE</span></td><td><code>/temporeal/{temporeal}</code></td><td><code>tempoRealController@destroy</code></td><td><code>auth</code> <code>permission:administrador-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/minhassolicitacoes</code></td><td><code>MinhasSolicitacoesController@index</code></td><td><code>auth</code> <code>permission:solicitante-list|solicitante-create|solicitante-edit|solicitante-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/minhassolicitacoes/create</code></td><td><code>MinhasSolicitacoesController@create</code></td><td><code>auth</code> <code>permission:solicitante-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/minhassolicitacoes</code></td><td><code>MinhasSolicitacoesController@store</code></td><td><code>auth</code> <code>permission:solicitante-create</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/minhassolicitacoes/{minhassolicitaco}</code></td><td><code>MinhasSolicitacoesController@show</code></td><td><code>auth</code> <code>permission:solicitante-list|solicitante-create|solicitante-edit|solicitante-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/minhassolicitacoes/{minhassolicitaco}/edit</code></td><td><code>MinhasSolicitacoesController@edit</code></td><td><code>auth</code> <code>permission:solicitante-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">PUT|PATCH</span></td><td><code>/minhassolicitacoes/{minhassolicitaco}</code></td><td><code>MinhasSolicitacoesController@update</code></td><td><code>auth</code> <code>permission:solicitante-edit</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method res">DELETE</span></td><td><code>/minhassolicitacoes/{minhassolicitaco}</code></td><td><code>MinhasSolicitacoesController@destroy</code></td><td><code>auth</code> <code>permission:solicitante-delete</code></td><td><span class="status no">Não implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/checklistpdf/{id}</code></td><td><code>ChecklistControllerPDF@index</code></td><td><code>auth</code> <code>permission:administrador-list|administrador-create|administrador-edit|administrador-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/checklistpdfs/{id}</code></td><td><code>ChecklistControllerPDFS@index</code></td><td><code>auth</code> <code>permission:solicitante-list|solicitante-create|solicitante-edit|solicitante-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/pdf</code></td><td><code>TerrestreControllerPDF@generatePDF</code></td><td><code>auth</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/aereoPdf</code></td><td><code>aerioControllerPDF@generatePDF</code></td><td><code>auth</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/import_exportpacie</code></td><td><code>Import_Export_ControllerPacie@importExport</code></td><td><code>auth</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/importpacie</code></td><td><code>Import_Export_ControllerPacie@import</code></td><td><code>auth</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/exportpacie</code></td><td><code>Import_Export_ControllerPacie@export</code></td><td><code>auth</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/import_export</code></td><td><code>Import_Export_Controller@index</code></td><td><code>auth</code> <code>permission:administrador-list|administrador-create|administrador-edit|administrador-delete</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method post">POST</span></td><td><code>/import</code></td><td><code>Import_Export_Controller@import</code></td><td><code>auth</code></td><td><span class="status ok">Implementado</span></td></tr>
+<tr><td><span class="method get">GET</span></td><td><code>/export</code></td><td><code>Import_Export_Controller@export</code></td><td><code>auth</code></td><td><span class="status ok">Implementado</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout info" style="margin-top:12px">
+      <strong>Resumo:</strong> dos 154 registros, 61 têm método implementado no controller (incluindo as 4 closures e o CRUD completo de usuários e grupos) e 89 são métodos de resource sem implementação no controller. As rotas de <code>roles</code> (7 métodos) e <code>users</code>
+      (7 métodos) são as únicas com CRUD completo; <code>checklist</code>, <code>terrestre</code>, <code>aerio</code>,
+      <code>minhassolicitacoes</code> implementam apenas <code>index</code> e/ou <code>store</code>/<code>show</code>.
+      Veja a seção 10 para a lista de lacunas e problemas.
+    </div>
+  </section>
+  <!-- ============================================================ -->
+  <section class="block" id="problemas">
+    <h2><span class="sec-no">10</span> Incompletudes, bugs e riscos observados</h2>
+    <p class="intro">
+      Achados objetivos obtidos pela leitura do código, do <code>route:list</code> e da execução real das rotas
+      durante a documentação. São recomendações técnicas, sem alteração do código-fonte do sistema.
+    </p>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Rotas e controllers</h3>
+        <ul class="tight">
+          <li><strong>Resources incompletos:</strong> a maioria dos <code>Route::resource()</code> expõe 7 rotas, mas os controllers só implementam <code>index</code> (e às vezes <code>store</code>/<code>show</code>/<code>create</code>). Exemplos: <code>aerioController</code>, <code>TerrestreController</code>, <code>ChecklistController</code>, <code>MinhasSolicitacoesController</code>, <code>TerrestreControlleradm</code>, <code>AeroControlleradm</code>, <code>MonitoramentoController</code>, <code>apagaController</code>, <code>tempoRealController</code>, <code>soundController</code>, <code>ProdutoController</code>, <code>BuscaUsuarioController</code>, <code>CnesController</code>, <code>Cnes1Controller</code>, <code>SolicitanteController</code>, <code>RelatorioController</code> (só GET), <code>Import_Export_Controller</code> e <code>Import_Export_ControllerPacie</code>.</li>
+          <li><strong>Métodos vazios:</strong> <code>aerioController@create</code> e <code>TerrestreController@create</code> existem mas não retornam nada (página em branco se acessados via <code>/aerio/create</code> ou <code>/terrestre/create</code>).</li>
+          <li><strong>Rotas de detalhe/edição inexistentes:</strong> não há telas de detalhe/PDF individual para transporte terrestre e aéreo; só listagem e PDF geral com todos os registros.</li>
+          <li><strong>Controller “PDF” sem permissão específica:</strong> <code>/pdf</code> e <code>/aereoPdf</code> exigem apenas <code>auth</code>, expondo dados clínicos completos a qualquer usuário autenticado (inclusive sem grupo).</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Segurança e integridade</h3>
+        <ul class="tight">
+          <li><strong>Efeitos colaterais em GET:</strong> <code>/apaga</code> executa <code>TRUNCATE</code> em <code>monitoramento</code>; <code>/sucesso</code> insere linha em <code>monitoramento</code>; <code>/temporeal</code> e <code>/sound</code> recarregam automaticamente. GETs não têm proteção CSRF — links/prefetch podem disparar as ações.</li>
+          <li><strong>IDOR em visualização de checklist:</strong> <code>/minhassolicitacoes/{id}</code> não verifica dono do registro; <code>/checklistpdf/{id}</code> e <code>/checklistpdfs/{id}</code> também não verificam propriedade (apenas permissão do grupo).</li>
+          <li><strong>Exposição em <code>users.show</code> e <code>roles.show</code>:</strong> rotas só exigem <code>auth</code>; qualquer autenticado lê nome/e-mail de qualquer usuário e permissões de qualquer grupo via URL.</li>
+          <li><strong>Exportações e PDFs amplos:</strong> <code>/export</code>, <code>/exportpacie</code>, <code>/pdf</code>, <code>/aereoPdf</code> exigem somente <code>auth</code> e baixam a base inteira; <code>/importpacie</code> também só tem <code>auth</code>.</li>
+          <li><strong>Sem validação de servidor</strong> nos formulários de checklist/terrestre/aéreo: <code>request()-&gt;validate([])</code> e <code>create($request-&gt;all())</code> dependem só de JavaScript (que pode ser burlado). Não há proteção contra campos fora do <code>$fillable</code> além do próprio modelo.</li>
+          <li><strong>Cadastro público sem grupo</strong> (<code>/register</code>): cria usuário sem role; fica sem acesso às funções até edição manual.</li>
+          <li><strong>Importação de usuários</strong> via <code>/import</code> grava senha em texto puro (<code>ImportUsers</code> sem <code>Hash::make</code>).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Bugs funcionais identificados</h3>
+        <ul class="tight">
+          <li><strong>ID criptografado x ID cru:</strong> <code>checklistTransporte.mypdf</code> faz <code>Crypt::decrypt($id)</code>. A listagem <code>/checklistadm</code> e “Minhas Solicitações” criptografam o ID e funcionam; a pesquisa (<code>/pesquisar</code>, tela 20) e o link “Vizualizar” usam ID cru e quebram. A rota <code>/checklistadm/{id}</code> (show) também exige ID criptografado apesar de o controller não criptografar nada.</li>
+          <li><strong>Redirecionamento de <code>/temporeal</code>:</strong> <code>echo redirect()-&gt;route('sound.index')</code> imprime o objeto <code>RedirectResponse</code> em vez de redirecionar. O alerta sonoro não abre automaticamente.</li>
+          <li><strong>Chave de flash incorreta:</strong> <code>UserController</code> usa <code>with('Sucesso', ...)</code> (maiúsculo), mas <code>users.index</code> lê <code>Session::get('success')</code>; mensagens de criação/edição/exclusão de usuário não aparecem.</li>
+          <li><strong>“Minhas Solicitações” só cobre checklist:</strong> terrestre e aéreo não têm listagem para o solicitante.</li>
+          <li><strong>Listagens administrativas mínimas:</strong> <code>/terrestreadm</code> e <code>/aeroadm</code> exibem só 3 colunas, sem acesso ao restante dos dados clínicos.</li>
+          <li><strong>Relatório “acima do peso”</strong> usa heurística de conversão de peso/altura e IMC; registros com formatos inesperados são ignorados silenciosamente.</li>
+          <li><strong>“Exporta Pacientes”</strong> exporta a mesma coleção <code>Checklist::all()</code> do checklist, não uma tabela de pacientes distinta.</li>
+          <li><strong>Imports sem UI:</strong> as rotas <code>POST /import</code> e <code>POST /importpacie</code> existem, mas as views não têm campo de arquivo nem botão de envio.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Layout, UX e codificação</h3>
+        <ul class="tight">
+          <li><strong>Layouts trocados:</strong> <code>/roles/create</code>, <code>/roles/{id}</code>, <code>/roles/{id}/edit</code>, <code>/import_export</code>, <code>/import_exportpacie</code> e <code>/home</code> usam o layout público; <code>/sucesso</code> usa o layout do solicitante embora a rota seja administrativa; <code>/app-android</code> (pública) usa o layout do solicitante; <code>/users/create|edit|show</code> usam o layout limpo.</li>
+          <li><strong>Menu público expõe links protegidos:</strong> “Administrador”, “Solicitante” e “Registro de Usuário” aparecem para visitantes e para usuários comuns; ao clicar sem permissão, o usuário é redirecionado ao login ou recebe 403.</li>
+          <li><strong>Menu administrativo não é aplicado à home:</strong> <code>/home</code> sempre usa <code>layouts.app</code>, deixando o administrador sem a barra lateral administrativa na página inicial.</li>
+          <li><strong>Codificação de textos:</strong> várias strings nos arquivos Blade/PHP estão gravadas com caracteres corrompidos (ex.: “Usuário” → “Usu�rio”, “Solicitações” → “Solicita��es”, “Saúde” → “Sa�de”). O HTML desta documentação usa a grafia correta.</li>
+          <li><strong>Erros de português/typos:</strong> “Vizualizar”, “Aerio”, “Voce está Logodo”, “T.A.M Desacompnhado” etc. aparecem nas telas originais.</li>
+          <li><strong>Formulários gigantes:</strong> checklist (5.424 px), terrestre (7.532 px) e aéreo (11.384 px) em uma única página, sem etapas/wizard nem salvamento parcial — risco de perda de dados e baixa usabilidade em celular.</li>
+          <li><strong>DataTables local:</strong> as listagens (Minhas Solicitações, CheckList admin, usuários) dependem de CDNs e scripts locais; a busca do checklist usa validação JavaScript min 4 caracteres.</li>
+          <li><strong>Views de erro:</strong> o 404 usa <code>alert-success</code> (verde) para indicar erro, o que confunde a leitura.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="block" id="views-orfas">
+    <h2><span class="sec-no">11</span> Views sem rota / órfãs</h2>
+    <p class="intro">
+      Arquivos Blade ou PHP encontrados em <code>resources/views</code> que não são renderizados por nenhuma rota
+      ativa, ou que referenciam layouts inexistentes. Foram catalogados para rastreabilidade, mas não possuem captura
+      de tela porque não são páginas acessíveis do sistema.
+    </p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Arquivo / pasta</th><th>Situação</th></tr></thead>
+        <tbody>
+          <tr><td><code>welcome.blade.php</code></td><td>Não referenciado; a rota <code>/</code> retorna <code>home.blade.php</code>.</td></tr>
+          <tr><td><code>administrador/index.blade.php</code></td><td>Estende <code>layouts2.app</code>, que não existe em <code>resources/views/layouts2</code>; view órfã.</td></tr>
+          <tr><td><code>contar/index.blade.php</code></td><td>Não referenciado por controller/rota.</td></tr>
+          <tr><td><code>auth/verify.blade.php</code></td><td>View de verificação de e-mail; o projeto não usa MustVerifyEmail/rotas de verificação.</td></tr>
+          <tr><td><code>checklistTransporte/teste.blade.php</code>, <code>teste.html</code>, <code>cmd.php</code>, <code>localiza.php</code>, <code>mypdf.blade copy.php</code></td><td>Arquivos de teste/cópia não roteados.</td></tr>
+          <tr><td><code>MinhasSolicitacoes/localiza.html</code>, <code>t.html</code>, <code>mypdf.blade copy.php</code></td><td>Arquivos de teste/cópia não roteados.</td></tr>
+          <tr><td><code>terrestre/terrestre.php</code></td><td>Arquivo PHP solto não roteado.</td></tr>
+          <tr><td><code>layouts/especial</code> (app, sidebar, menu, datatables) e <code>especial/*</code></td><td>Pasta duplicada de layout/partials sem referência em controllers/rotas (a view <code>especial/app.blade.php</code> estende <code>layouts.app</code>).</td></tr>
+          <tr><td><code>errors/illustrated-layout.blade.php</code>, <code>errors/layout.blade.php</code>, <code>errors/minimal.blade.php</code></td><td>Templates auxiliares de erro do Laravel; as views personalizadas 401/403/404/419/429/500/503 estendem <code>layouts.app</code> e não os utilizam.</td></tr>
+          <tr><td><code>partials/errors</code> e views <code>layouts*/datatables_*</code></td><td>Partials incluídos por Blade; não são páginas independentes.</td></tr>
+          <tr><td><code>seo/sitemap.blade.php</code></td><td>Usada pela rota <code>/sitemap.xml</code> (XML, não HTML) — documentada na seção 8.</td></tr>
+          <tr><td><code>import.blade.php</code> / <code>importPaciente.blade.php</code></td><td>Views ativas das telas 34 e 35.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="block" id="metodologia">
+    <h2><span class="sec-no">12</span> Como as capturas foram feitas e anonimização</h2>
+    <div class="panel">
+      <h3>Ambiente e procedimento</h3>
+      <ul class="tight">
+        <li><strong>Aplicação:</strong> Laravel 13 rodando localmente via <code>php artisan serve --host=127.0.0.1 --port=8000</code>, com MySQL do XAMPP (base <code>cerinter</code>). O endereço <code>http://localhost/cerinter2027/public/</code> retornava erro 500, por isso foi usado o servidor embutido do PHP.</li>
+        <li><strong>Usuário de documentação:</strong> como o seed original não forneceu credencial administrativa funcional, foi criado temporariamente o usuário <code>doc.auditoria@cerinter.local</code> (id 252), vinculado ao grupo <strong>Admin</strong>, apenas para navegar e capturar as telas autenticadas. Ele foi removido do banco ao final (junto com seus vínculos em <code>model_has_roles</code>).</li>
+        <li><strong>Captura:</strong> Chrome headless controlado via CDP (Node.js), viewport <strong>1440 × 900</strong>, com redimensionamento da altura para a página inteira (limite de 15.000 px). As imagens foram gravadas em <code>documentacao/telas/</code> com nomes sequenciais de <code>01</code> a <code>38</code>. Não houve erros de console JavaScript registrados (<code>consoleErrors = 0</code>).</li>
+        <li><strong>Páginas longas:</strong> 11 (5.424 px), 12 (7.532 px), 13 (11.384 px), 18 (6.016 px), 22 (4.287 px), 30 (1.519 px), 36 (6.932 px) e 37 (11.288 px) foram capturadas por inteiro; no site, cada figura tem rolagem interna e pode ser ampliada em tela cheia clicando na imagem.</li>
+        <li><strong>Rotas que alteram estado:</strong> <code>/sucesso</code> (inseriu 1 registro em <code>monitoramento</code>) e <code>/apaga</code> (TRUNCATE) foram visitadas de forma controlada. Ao final, a tabela <code>monitoramento</code> foi truncada para voltar aos 0 registros originais.</li>
+        <li><strong>Rota de checklist administrativo:</strong> <code>/checklistadm/{id}</code> (show) só renderiza com ID criptografado (por causa do <code>Crypt::decrypt</code> na view); a captura 19 usou <code>Crypt::encrypt(2908)</code>. A rota com ID cru é documentada como quebrada.</li>
+        <li><strong>API CNES:</strong> a rota <code>/cnes/estabelecimento/{id}</code> e o <code>/sitemap.xml</code>/<code>/api/user</code> foram inspecionados no código e no <code>route:list</code>; não geram tela, por isso não têm screenshot próprio (o proxy é usado pelo JS das telas 36/37).</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h3>Anonimização aplicada nas imagens</h3>
+      <ul class="tight">
+        <li><strong>Telas 14, 16, 17, 18, 20, 21 e 22:</strong> colunas com nomes, CPFs, idades, e-mails e demais dados de pacientes/usuários foram desfocadas com CSS <code>filter: blur()</code> aplicado via injeção de estilo antes da captura.</li>
+        <li><strong>Telas 15 e 19 (relatórios imprimíveis):</strong> além do desfoque das tabelas de dados, foi inserido um aviso amarelo “Pré-visualização com dados pessoais protegidos” no topo da página.</li>
+        <li><strong>Telas 24 e 25:</strong> exibem apenas o usuário temporário de auditoria, sem dados de terceiros; ainda assim o identificador é fictício e a conta foi excluída depois.</li>
+        <li><strong>Telas 10 e 38:</strong> mostram o e-mail <code>doc.auditoria@cerinter.local</code> do usuário temporário, também fictício.</li>
+        <li>Esses efeitos de desfoque e o banner <strong>não fazem parte do sistema original</strong>: são exclusivos deste material de documentação.</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h3>Limpeza realizada</h3>
+      <ul class="tight">
+        <li>Usuário temporário <code>doc.auditoria@cerinter.local</code> (id 252) removido de <code>users</code>, <code>model_has_roles</code> e tabelas relacionadas.</li>
+        <li>Tabela <code>monitoramento</code> truncada (0 registros), estado anterior às capturas.</li>
+        <li>Servidor <code>php artisan serve</code> encerrado e script auxiliar de criação do usuário removido do projeto.</li>
+        <li>Nenhuma alteração foi feita em controllers, models, views ou rotas do sistema; o único acréscimo ao repositório é a pasta <code>documentacao/</code> com este HTML e as 38 imagens.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="doc-footer">
+    <div class="wrap" style="padding:0">
+      <strong>CERINTER-SC — Documentação visual.</strong> Produzida em 31/12/2026 a partir de instância local
+      (Laravel 13 + MySQL). 38 telas, 154 rotas catalogadas. Este material é descritivo e não substitui a
+      documentação oficial nem orientação jurídica/segurança da SES-SC.
+    </div>
+  </footer>
+
+</div>
+</main>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizar captura em tamanho real">
+  <div class="lb-bar">
+    <span class="lb-title" id="lbTitle">Captura</span>
+    <button type="button" id="lbClose">Fechar (Esc)</button>
+  </div>
+  <div class="lb-stage"><img id="lbImg" src="" alt=""></div>
+</div>
+
+<script>
+(function(){
+  // Filtro do catálogo de rotas
+  var input = document.getElementById('routeFilter');
+  var table = document.getElementById('routeTable');
+  var count = document.getElementById('routeCount');
+  if (input && table) {
+    var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
+    function applyFilter() {
+      var term = input.value.trim().toLowerCase();
+      var visible = 0;
+      rows.forEach(function(r){
+        var show = !term || r.textContent.toLowerCase().indexOf(term) !== -1;
+        r.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      if (count) count.textContent = visible + (visible === 1 ? ' rota' : ' rotas') + (term ? ' (filtro aplicado)' : '');
+    }
+    input.addEventListener('input', applyFilter);
+  }
+
+  // Lightbox das capturas
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbTitle = document.getElementById('lbTitle');
+  function openLightbox(img) {
+    lbImg.src = img.getAttribute('src');
+    lbImg.alt = img.getAttribute('alt') || '';
+    var fig = img.closest('figure');
+    var cap = fig ? fig.querySelector('figcaption') : null;
+    lbTitle.textContent = (cap ? cap.textContent.replace(/\s+/g, ' ').trim() : img.alt) || 'Captura';
+    lbImg.style.width = Math.max(img.naturalWidth || 0, 960) + 'px';
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    lb.querySelector('.lb-stage').scrollTop = 0;
+  }
+  function closeLightbox() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('click', function(ev){
+    if (ev.target && ev.target.matches && ev.target.matches('.shot img')) {
+      openLightbox(ev.target);
+    }
+  });
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  lb.addEventListener('click', function(ev){ if (ev.target === lb || ev.target.classList.contains('lb-stage')) closeLightbox(); });
+  document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') closeLightbox(); });
+})();
+</script>
+</body>
+</html>
