@@ -1,0 +1,418 @@
+/*
+ * Tema Cerinter SC
+ * Paleta baseada nas cores da bandeira de Santa Catarina:
+ * vermelho #ED1C24, verde claro #A6CE39, verde escuro #3DB44A e amarelo #FFF200.
+ */
+
+:root {
+    --sc-red: #ED1C24;
+    --sc-red-dark: #c41219;
+    --sc-green-light: #A6CE39;
+    --sc-green-dark: #3DB44A;
+    --sc-green-deep: #227a32;
+    --sc-yellow: #FFF200;
+    --sc-ink: #231f20;
+    --sc-bg: #f5f8ef;
+    --sc-white: #ffffff;
+}
+
+body {
+    background-color: var(--sc-bg);
+    color: var(--sc-ink);
+    font-family: "Nunito", "Segoe UI", Arial, sans-serif;
+}
+
+a {
+    color: var(--sc-red-dark);
+}
+
+a:hover,
+a:focus {
+    color: var(--sc-green-deep);
+}
+
+/* Cabeçalho */
+.main-header.navbar {
+    background: linear-gradient(90deg, var(--sc-red) 0%, var(--sc-red-dark) 100%);
+    border-bottom: 4px solid var(--sc-yellow);
+    box-shadow: 0 3px 12px rgba(35, 31, 32, 0.2);
+}
+
+.main-header .nav-link,
+.main-header .navbar-nav .nav-link,
+.main-header .navbar-brand {
+    color: #ffffff !important;
+}
+
+.main-header .nav-link:hover,
+.main-header .navbar-nav .nav-link:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+}
+
+.main-header .dropdown-menu {
+    border-top: 3px solid var(--sc-red);
+}
+
+/* Menu lateral */
+.main-sidebar {
+    background: linear-gradient(180deg, #268a36 0%, var(--sc-green-dark) 55%, var(--sc-green-light) 100%) !important;
+    box-shadow: 4px 0 18px rgba(35, 31, 32, 0.14);
+}
+
+.main-sidebar .brand-link {
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 4px solid var(--sc-red);
+}
+
+.main-sidebar .sidebar {
+    background: transparent;
+}
+
+.main-sidebar .brand-link .brand-text {
+    color: var(--sc-green-deep);
+    font-weight: 700;
+}
+
+.main-sidebar .brand-link .brand-image {
+    box-shadow: 0 0 0 2px var(--sc-yellow), 0 0 0 4px var(--sc-red);
+}
+
+.main-sidebar .nav-sidebar .nav-link {
+    color: rgba(255, 255, 255, 0.96) !important;
+    border-radius: 10px;
+    margin: 3px 8px;
+    padding: 9px 12px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.main-sidebar .nav-sidebar .nav-link i {
+    color: var(--sc-yellow);
+}
+
+.main-sidebar .nav-sidebar .nav-link:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff !important;
+    transform: translateX(2px);
+}
+
+.main-sidebar .nav-sidebar .nav-link.active {
+    background: var(--sc-red) !important;
+    color: #ffffff !important;
+    border-left: 4px solid var(--sc-yellow);
+    box-shadow: 0 4px 10px rgba(35, 31, 32, 0.22);
+}
+
+/* Área de conteúdo */
+.content-wrapper {
+    background:
+        radial-gradient(circle at top right, rgba(166, 206, 57, 0.2), transparent 40%),
+        radial-gradient(circle at bottom left, rgba(237, 28, 36, 0.06), transparent 35%),
+        var(--sc-bg);
+}
+
+.content-header h1 {
+    color: var(--sc-green-deep);
+    font-weight: 700;
+}
+
+/* Cartões */
+.card {
+    border: 0;
+    border-top: 4px solid var(--sc-green-dark);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(35, 31, 32, 0.09);
+    overflow: hidden;
+}
+
+.card-header {
+    background: linear-gradient(90deg, rgba(166, 206, 57, 0.28), rgba(61, 180, 74, 0.12));
+    border-bottom: 1px solid rgba(61, 180, 74, 0.25);
+    color: var(--sc-green-deep);
+    font-weight: 700;
+}
+
+.card-title {
+    color: var(--sc-green-deep);
+    font-weight: 700;
+}
+
+.card-primary.card-outline,
+.card-outline.card-primary {
+    border-top-color: var(--sc-red);
+}
+
+/* Botões */
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background-color: var(--sc-red);
+    border-color: var(--sc-red);
+    color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: var(--sc-red-dark);
+    border-color: var(--sc-red-dark);
+    color: #ffffff;
+}
+
+.btn-success {
+    background-color: var(--sc-green-dark);
+    border-color: var(--sc-green-dark);
+    color: #ffffff;
+}
+
+.btn-success:hover,
+.btn-success:focus {
+    background-color: var(--sc-green-deep);
+    border-color: var(--sc-green-deep);
+}
+
+.btn-info {
+    background-color: var(--sc-green-light);
+    border-color: var(--sc-green-light);
+    color: var(--sc-ink);
+}
+
+.btn-info:hover,
+.btn-info:focus {
+    background-color: #8fb52b;
+    border-color: #8fb52b;
+    color: var(--sc-ink);
+}
+
+.btn-warning {
+    background-color: var(--sc-yellow);
+    border-color: #e6d900;
+    color: var(--sc-ink);
+}
+
+.btn-warning:hover,
+.btn-warning:focus {
+    background-color: #e6d900;
+    border-color: #d4c800;
+    color: var(--sc-ink);
+}
+
+.btn-danger {
+    background-color: var(--sc-red-dark);
+    border-color: var(--sc-red-dark);
+}
+
+.btn-default {
+    border-color: var(--sc-green-dark);
+    color: var(--sc-green-deep);
+}
+
+.btn-default:hover {
+    background-color: var(--sc-green-dark);
+    border-color: var(--sc-green-dark);
+    color: #ffffff;
+}
+
+/* Tabelas */
+.table thead th {
+    background-color: var(--sc-green-deep);
+    color: #ffffff;
+    border-color: var(--sc-green-dark);
+    vertical-align: middle;
+}
+
+.table-bordered {
+    border-color: rgba(35, 31, 32, 0.12);
+}
+
+.table-bordered td,
+.table-bordered th {
+    border-color: rgba(35, 31, 32, 0.12);
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(166, 206, 57, 0.1);
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(166, 206, 57, 0.22);
+}
+
+/* Formulários */
+.form-control {
+    border: 1px solid #cfe0b4;
+    border-radius: 8px;
+}
+
+.form-control:focus {
+    border-color: var(--sc-green-dark);
+    box-shadow: 0 0 0 0.2rem rgba(61, 180, 74, 0.2);
+}
+
+.input-group-text {
+    background-color: rgba(166, 206, 57, 0.25);
+    border-color: #cfe0b4;
+}
+
+/* Navegação, abas e paginação */
+.nav-tabs .nav-link {
+    border-radius: 8px 8px 0 0;
+    color: var(--sc-green-deep);
+}
+
+.nav-tabs .nav-link.active {
+    border-top: 3px solid var(--sc-red);
+    color: var(--sc-red-dark);
+    font-weight: 700;
+}
+
+.nav-pills .nav-link.active {
+    background-color: var(--sc-green-dark);
+}
+
+.page-item.active .page-link {
+    background-color: var(--sc-red);
+    border-color: var(--sc-red);
+}
+
+.page-link {
+    color: var(--sc-green-deep);
+}
+
+.page-link:hover {
+    color: var(--sc-red-dark);
+}
+
+/* Alertas e badges */
+.alert-success {
+    background-color: rgba(166, 206, 57, 0.25);
+    border-color: var(--sc-green-light);
+    color: #24632f;
+}
+
+.alert-danger {
+    background-color: rgba(237, 28, 36, 0.12);
+    border-color: var(--sc-red);
+    color: var(--sc-red-dark);
+}
+
+.alert-warning {
+    background-color: rgba(255, 242, 0, 0.25);
+    border-color: #e6d900;
+    color: #5c5600;
+}
+
+.badge-primary {
+    background-color: var(--sc-red);
+}
+
+.badge-success {
+    background-color: var(--sc-green-dark);
+}
+
+.badge-warning {
+    background-color: var(--sc-yellow);
+    color: var(--sc-ink);
+}
+
+/* Rodapé */
+.main-footer {
+    background-color: #ffffff;
+    border-top: 4px solid var(--sc-green-light);
+    color: var(--sc-green-deep);
+    font-weight: 600;
+    text-align: center;
+}
+
+.footer-ambulancia {
+    height: 34px;
+    width: auto;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+/* Dropdowns */
+.dropdown-menu {
+    border: 0;
+    border-top: 3px solid var(--sc-green-dark);
+    border-radius: 10px;
+    box-shadow: 0 8px 22px rgba(35, 31, 32, 0.16);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: rgba(166, 206, 57, 0.22);
+    color: var(--sc-green-deep);
+}
+
+.user-header.bg-primary {
+    background: linear-gradient(135deg, var(--sc-red) 0%, var(--sc-green-deep) 100%) !important;
+}
+
+/* Relatório: círculos com as cores da bandeira de SC */
+.relatorio-circulo {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.relatorio-circulo:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(35, 31, 32, 0.2);
+}
+
+.relatorio-circulo.total {
+    border-color: var(--sc-red) !important;
+}
+
+.relatorio-circulo.homens {
+    border-color: var(--sc-green-dark) !important;
+}
+
+.relatorio-circulo.mulheres {
+    border-color: var(--sc-green-light) !important;
+}
+
+.relatorio-circulo.gestantes {
+    border-color: var(--sc-red-dark) !important;
+}
+
+.relatorio-circulo.criancas {
+    border-color: var(--sc-green-light) !important;
+}
+
+.relatorio-circulo.adolescentes {
+    border-color: var(--sc-green-dark) !important;
+}
+
+.relatorio-circulo.adultos {
+    border-color: var(--sc-green-deep) !important;
+}
+
+.relatorio-circulo.idosos {
+    border-color: var(--sc-yellow) !important;
+}
+
+.relatorio-circulo.acima-do-peso {
+    border-color: var(--sc-red) !important;
+}
+
+.relatorio-circulo.vacinados {
+    border-color: var(--sc-green-dark) !important;
+}
+
+.relatorio-circulo .relatorio-valor {
+    background: linear-gradient(135deg, var(--sc-ink) 0%, var(--sc-green-deep) 100%) !important;
+}
+
+/* Ajustes para telas menores */
+@media (max-width: 768px) {
+    .main-header.navbar {
+        border-bottom-width: 3px;
+    }
+
+    .content-wrapper {
+        background: var(--sc-bg);
+    }
+}

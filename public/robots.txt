@@ -1,0 +1,42 @@
+User-agent: *
+Allow: /$
+Allow: /css/
+Allow: /js/
+Allow: /img/
+Allow: /favicon.gif
+Allow: /favicon.ico
+
+# Áreas internas / autenticadas (não devem ser indexadas)
+Disallow: /home
+Disallow: /login
+Disallow: /register
+Disallow: /password/
+Disallow: /users
+Disallow: /roles
+Disallow: /solicitante
+Disallow: /terrestre
+Disallow: /terrestreadm
+Disallow: /checklist
+Disallow: /checklistadm
+Disallow: /aerio
+Disallow: /aeroadm
+Disallow: /relatorio
+Disallow: /pesquisar
+Disallow: /buscaUsuario
+Disallow: /sucesso
+Disallow: /cnes
+Disallow: /cnes1
+Disallow: /apaga
+Disallow: /temporeal
+Disallow: /sound
+Disallow: /minhassolicitacoes
+Disallow: /pdf
+Disallow: /aereoPdf
+Disallow: /checklistpdf
+Disallow: /checklistpdfs
+Disallow: /import
+Disallow: /export
+Disallow: /importpacie
+Disallow: /exportpacie
+
+Sitemap: https://www.cerintersc.com.br/sitemap.xml
