@@ -10,6 +10,7 @@
 
 
 <li><a class="nav-link" href="{{ url('/cnes') }}">Hospitais / Dados Cnes  </a></li>
+<li><a class="nav-link {{ request()->routeIs('app.android') ? 'active' : '' }}" href="{{ route('app.android') }}"> APP Android</a></li>
 
 
 

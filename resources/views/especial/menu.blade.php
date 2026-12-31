@@ -6,6 +6,7 @@
 
 <li><a class="nav-link" href="{{ url('/apaga') }}">Zerar monitoramento</a></li>
 <li><a class="nav-link" href="{{ url('/temporeal') }}">Solicitações em Tempo Real</a></li>
+<li><a class="nav-link {{ request()->routeIs('app.android') ? 'active' : '' }}" href="{{ route('app.android') }}"> APP Android</a></li>
 
 
 
